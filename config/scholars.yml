@@ -1,0 +1,206 @@
+# Scholars shown on the Scholars page, in this order.
+# id: unique, lowercase letters/digits/hyphens (used in the page URL).
+# website: the scholar's homepage; the name on the card links here.
+# scholar: Google Scholar profile URL; "Recent research" on the card links here.
+# interests: 2-3 research areas shown on the card (taken from Google Scholar keywords).
+# openalex: verified OpenAlex author ID(s) for the Research feed. Several IDs of one person: A1|A2. Leave '' if unsure.
+# photo: HTTPS URL, or a path under the site root such as assets/scholars/<id>.jpg (square, ~400px).
+
+- id: osvaldo-simeone
+  name: Osvaldo Simeone
+  institution: 'Northeastern University London'
+  position: ''
+  photo: 'assets/scholars/osvaldo-simeone.jpg'
+  website: 'https://sites.google.com/view/osvaldosimeone/home'
+  scholar: 'https://scholar.google.com/citations?user=m1xeKH4AAAAJ&hl=en'
+  openalex: 'A5017736224|A5126495032|A5124242625|A5162684249|A5104003002'
+  rss: []
+  interests: [Information Theory, Machine Learning, Quantum Information Processing]
+  funding: []
+- id: nicola-paoletti
+  name: Nicola Paoletti
+  institution: 'King''s College London'
+  position: ''
+  photo: 'assets/scholars/nicola-paoletti.jpg'
+  website: 'https://nicolapaoletti.com/'
+  scholar: 'https://scholar.google.com/citations?user=v4R_cM4AAAAJ&hl=en'
+  openalex: 'A5016140478'
+  rss: []
+  interests: [AI Safety, Formal Methods, Verification]
+  funding: []
+- id: sangwoo-park
+  name: Sangwoo Park
+  institution: 'King''s College London'
+  position: ''
+  photo: 'assets/scholars/sangwoo-park.jpg'
+  website: 'https://scholar.google.com/citations?user=0Ap-yfYAAAAJ&hl=en'
+  scholar: 'https://scholar.google.com/citations?user=0Ap-yfYAAAAJ&hl=en'
+  openalex: ''  # OpenAlex profile A5118899957 mixes in a different Sangwoo Park (KAIST), so left empty
+  rss: []
+  interests: [Statistical Machine Learning, Multi-objective Optimisation, Wireless Communication]
+  funding: []
+- id: amirmohammad-farzaneh
+  name: Amirmohammad Farzaneh
+  institution: 'Northeastern University London'
+  position: ''
+  photo: 'assets/scholars/amirmohammad-farzaneh.jpg'
+  website: 'https://www.afarzaneh.com/'
+  scholar: 'https://scholar.google.com/citations?user=N6nCkHMAAAAJ&hl=en'
+  openalex: 'A5124276661|A5069903075'
+  rss: []
+  interests: [Information Theory, Conformal Prediction, Causal Inference]
+  funding: []
+- id: michele-caprio
+  name: Michele Caprio
+  institution: 'University of Warwick'
+  position: ''
+  photo: 'assets/scholars/michele-caprio.jpg'
+  website: 'https://warwick.ac.uk/fac/sci/dcs/people/michele_caprio/'
+  scholar: 'https://scholar.google.com/citations?user=6rngqVgAAAAJ&hl=en'
+  openalex: 'A5000098655|A5141138835'
+  rss: []
+  interests: [Imprecise Probability, Machine Learning, Statistical Theory]
+  funding: []
+- id: samuel-kaski
+  name: Samuel Kaski
+  institution: 'University of Manchester'
+  position: ''
+  photo: 'assets/scholars/samuel-kaski.jpg'
+  website: 'https://kaski-lab.com/'
+  scholar: 'https://scholar.google.com/citations?user=uF6H9jMAAAAJ&hl=en'
+  openalex: 'A5018305257'
+  rss: []
+  interests: [Probabilistic Machine Learning, AI4Science, Collaborative AI]
+  funding: []
+- id: siu-lun-chau
+  name: Siu Lun Chau
+  institution: 'Nanyang Technological University'
+  position: ''
+  photo: 'assets/scholars/siu-lun-chau.jpg'
+  website: 'https://chau999.github.io/'
+  scholar: 'https://scholar.google.com/citations?user=e7ZBlIsAAAAJ&hl=en'
+  openalex: 'A5051223998'
+  rss: []
+  interests: [Statistical ML, Uncertainty Quantification, Imprecise Probabilities]
+  funding: []
+- id: miguel-rodrigues
+  name: Miguel Rodrigues
+  institution: 'University College London'
+  position: ''
+  photo: 'assets/scholars/miguel-rodrigues.jpg'
+  website: 'https://www.ee.ucl.ac.uk/iiml/members/rodrigues.html'
+  scholar: 'https://scholar.google.com/citations?user=Fmjz3bYAAAAJ&hl=en'
+  openalex: 'A5044634366'
+  rss: []
+  interests: [Information Theory, Information Processing, Machine Learning]
+  funding: []
+- id: gaojie-jin
+  name: Gaojie Jin
+  institution: 'University of Macau'
+  position: ''
+  photo: 'assets/scholars/gaojie-jin.jpg'
+  website: 'https://alexkael.github.io/'
+  scholar: 'https://scholar.google.com/citations?user=n_cu7jwAAAAJ&hl=en'
+  openalex: 'A5048979254|A5123993160'
+  rss: []
+  interests: [Statistical Learning, Trustworthy AI, GenAI Alignment]
+  funding: []
+- id: ying-jin
+  name: Ying Jin
+  institution: 'University of Pennsylvania'
+  position: ''
+  photo: 'assets/scholars/ying-jin.jpg'
+  website: 'https://ying531.github.io/'
+  scholar: 'https://scholar.google.com/citations?user=lT5KFUkAAAAJ&hl=en'
+  openalex: 'A5100776910'
+  rss: []
+  interests: [Distribution-free Inference, Uncertainty Quantification, Causal Inference]
+  funding: []
+- id: emmanuel-candes
+  name: Emmanuel Candès
+  institution: 'Stanford University'
+  position: ''
+  photo: 'assets/scholars/emmanuel-candes.jpg'
+  website: 'https://candes.su.domains/'
+  scholar: 'https://scholar.google.com/citations?user=nRQi4O8AAAAJ&hl=en'
+  openalex: 'A5072495084'
+  rss: []
+  interests: [Statistics, Applied Mathematics, Mathematical Optimization]
+  funding: []
+- id: matthew-wicker
+  name: Matthew Wicker
+  institution: 'Imperial College London'
+  position: ''
+  photo: 'assets/scholars/matthew-wicker.jpg'
+  website: ''
+  scholar: 'https://scholar.google.com/citations?user=_0qEDNIAAAAJ&hl=en'
+  openalex: 'A5006299169'
+  rss: []
+  interests: [Machine Learning, Formal Methods, Verification]
+  funding: []
+- id: yao-xie
+  name: Yao Xie
+  institution: 'Georgia Institute of Technology'
+  position: ''
+  photo: 'assets/scholars/yao-xie.jpg'
+  website: 'https://www2.isye.gatech.edu/~yxie77/'
+  scholar: 'https://scholar.google.com/citations?user=qvYp8ZQAAAAJ&hl=en'
+  openalex: 'A5047736740'
+  rss: []
+  interests: [Statistics, Machine Learning, Optimization]
+  funding: []
+- id: anastasios-angelopoulos
+  name: Anastasios N. Angelopoulos
+  institution: 'UC Berkeley'
+  position: ''
+  photo: 'assets/scholars/anastasios-angelopoulos.jpg'
+  website: 'https://angelopoulos.ai/'
+  scholar: 'https://scholar.google.com/citations?user=nfX25MMAAAAJ&hl=en'
+  openalex: 'A5019661690'
+  rss: []
+  interests: [Statistics, Machine Learning, Conformal Prediction]
+  funding: []
+- id: rina-foygel-barber
+  name: Rina Foygel Barber
+  institution: 'University of Chicago'
+  position: ''
+  photo: 'assets/scholars/rina-foygel-barber.jpg'
+  website: 'https://www.stat.uchicago.edu/~rina/'
+  scholar: 'https://scholar.google.com/citations?user=k5HsbdcAAAAJ&hl=en'
+  openalex: 'A5048658972'
+  rss: []
+  interests: [Statistics, Conformal Prediction, Multiple Testing]
+  funding: []
+- id: aaditya-ramdas
+  name: Aaditya Ramdas
+  institution: 'Stanford University'
+  position: ''
+  photo: 'assets/scholars/aaditya-ramdas.jpg'
+  website: 'https://web.stanford.edu/~aramdas/'
+  scholar: 'https://scholar.google.com/citations?user=ZvFaPxUAAAAJ&hl=en'
+  openalex: 'A5032389695|A5158061644'  # A5054501860 shares his ORCID but is mostly materials-science papers of another author, so excluded
+  rss: []
+  interests: [Statistics, Machine Learning, Game-theoretic Statistics]
+  funding: []
+- id: feng-liu
+  name: Feng Liu
+  institution: 'The University of Melbourne'
+  position: ''
+  photo: 'assets/scholars/feng-liu.jpg'
+  website: 'https://fengliu90.github.io/'
+  scholar: 'https://scholar.google.com/citations?user=eqe3JS8AAAAJ&hl=en'
+  openalex: 'A5100639398|A5122720666'  # ~1/5 of recent works in A5100639398 belong to a hydrology "Feng Liu"; may show a few unrelated papers
+  rss: []
+  interests: [Machine Learning, Hypothesis Testing, Reliable AI]
+  funding: []
+- id: adam-fisch
+  name: Adam Fisch
+  institution: 'Google DeepMind'
+  position: ''
+  photo: 'assets/scholars/adam-fisch.jpg'
+  website: 'https://people.csail.mit.edu/fisch/'
+  scholar: 'https://scholar.google.com/citations?user=LYRkQhMAAAAJ&hl=en'
+  openalex: 'A5130381508'
+  rss: []
+  interests: [Machine Learning, Natural Language Processing, Uncertainty Estimation]
+  funding: []

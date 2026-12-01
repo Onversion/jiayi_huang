@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}Scholars | {{profile.name}}{% endblock %}
+{% block content %}
+<div class="section">
+  <heading>Scholars</heading>
+  <p class="intro">Researchers and ideas that inspire my academic journey.</p>
+  <input id="search" placeholder="Search names, institutions or interests" aria-label="Search scholars">
+</div>
+<div class="card-grid">
+{% for s in scholars %}
+  {% set home = s.website or s.scholar or (s.id ~ '/') %}
+  <div class="card searchable">
+    <div class="card__head">
+      <a class="photo small" href="{{s.id}}/" aria-label="Research updates for {{s.name}}">{% if s.photo %}<img src="{% if s.photo.startswith('http') %}{{s.photo}}{% else %}{{base}}{{s.photo}}{% endif %}" alt="{{s.name}}" loading="lazy">{% else %}{{s.name[0]}}{% endif %}</a>
+      <div>
+        <a href="{{home}}"><papertitle>{{s.name}}</papertitle></a><br>
+        <em>{{s.position}}{% if s.position and s.institution %}, {% endif %}{{s.institution}}</em>
+        {% if s.interests %}<div class="card__topics">{% for t in s.interests[:3] %}<span class="tag">{{t}}</span>{% endfor %}</div>{% endif %}
+      </div>
+    </div>
+    {% if s.funding %}<p><strong>Selected Funding:</strong> {{ s.funding | join('; ') }}</p>{% endif %}
+    <a href="{{ s.scholar or (s.id ~ '/') }}">Recent research →</a>
+  </div>
+{% else %}
+  <p class="empty">No scholars yet. Add them in config/scholars.yml.</p>
+{% endfor %}
+</div>
+{% endblock %}

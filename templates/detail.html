@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}{{s.name}} | {{profile.name}}{% endblock %}
+{% block content %}
+<div class="section" style="padding-bottom:0"><a href="../">← All scholars</a></div>
+<div class="row">
+  <div class="pic">
+    <div class="photo">{% if s.photo %}<img src="{% if s.photo.startswith('http') %}{{s.photo}}{% else %}{{base}}{{s.photo}}{% endif %}" alt="{{s.name}}" loading="lazy">{% else %}{{s.name[0]}}{% endif %}</div>
+  </div>
+  <div class="text">
+    <name>{{s.name}}</name>
+    <p><em>{{s.position}}{% if s.position and s.institution %}, {% endif %}{{s.institution}}</em></p>
+    {% if s.website or s.scholar %}<p>{% if s.website %}<a href="{{s.website}}">Website</a>{% endif %}{% if s.website and s.scholar %} &nbsp;/&nbsp; {% endif %}{% if s.scholar %}<a href="{{s.scholar}}">Google Scholar</a>{% endif %}</p>{% endif %}
+    {% if s.interests %}<p>{% for t in s.interests %}<span class="tag">{{t}}</span>{% endfor %}</p>{% endif %}
+    {% if s.funding %}<p><strong>Selected Funding:</strong> {{ s.funding | join('; ') }}</p>{% endif %}
+  </div>
+</div>
+<div class="section" style="padding-bottom:0"><heading>Recent Research</heading></div>
+{% include 'items.html' %}
+{% endblock %}

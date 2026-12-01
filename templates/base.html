@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{{profile.name}}{% endblock %}</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400;1,700&display=swap">
+<link rel="stylesheet" href="{{base}}assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌐</text></svg>">
+{% block head %}{% endblock %}
+</head>
+<body>
+<header class="masthead">
+  <nav class="masthead__inner">
+    <ul class="masthead__menu">
+      {% for p,label,link in [('home','Home',''),('scholars','Scholars','scholars/'),('feed','Research','feed/')] %}
+      <li><a class="{{'active' if page==p else ''}}" href="{{base}}{{link}}">{{label}}</a></li>
+      {% endfor %}
+    </ul>
+  </nav>
+</header>
+<main>
+{% block content %}{% endblock %}
+{% if profile.visitor_globe %}
+<div class="visitor-globe" id="visitor-globe"></div>
+<script>
+// Load the MapMyVisitors globe only on the deployed site, so local previews
+// (file:// or localhost) neither break it nor add fake visits.
+(function(){
+  var h=location.hostname;
+  if(!/^https?:$/.test(location.protocol)||h==='localhost'||h==='127.0.0.1'||h==='')return;
+  var s=document.createElement('script');
+  s.id='mmvst_globe';
+  s.src='https://mapmyvisitors.com/globe.js?d={{profile.visitor_globe}}';
+  document.getElementById('visitor-globe').appendChild(s);
+})();
+</script>
+{% endif %}
+</main>
+<script src="{{base}}assets/search.js"></script>
+</body>
+</html>

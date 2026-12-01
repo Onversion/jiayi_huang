@@ -1,0 +1,11 @@
+<div class="timeline">
+{% for u in updates %}
+<div class="entry searchable" data-kind="{{u.kind}}">
+  <a href="{{u.url}}"><papertitle>{{u.title}}</papertitle></a>
+  <p>{% for sid in (u.scholars or [u.scholar]) %}<a href="{{base}}scholars/{{sid}}/">{{lookup[sid].name}}</a>{% if not loop.last %}, {% endif %}{% endfor %} &nbsp;·&nbsp; <em>{{u.kind}}</em>, <span class="muted">{{u.date or 'Date unavailable'}}</span></p>
+  {% if u.summary %}<details><summary>Abstract</summary><p>{{u.summary}}</p></details>{% endif %}
+</div>
+{% else %}
+<p class="empty">No research updates yet. Configure verified scholar IDs or RSS feeds, then run the update workflow.</p>
+{% endfor %}
+</div>

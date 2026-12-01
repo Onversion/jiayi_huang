@@ -1,0 +1,67 @@
+# Topic filter for publications shown on the Research page and on scholar detail pages.
+# A publication is kept if ANY of these match (case-insensitive):
+#   - one of its OpenAlex subfields is listed in `subfields`, or
+#   - one of its OpenAlex topic IDs is listed in `topics`, or
+#   - its title or OpenAlex keywords contain one of the phrases in `terms`.
+# Lab News from RSS feeds is never filtered.
+# Changing this file only needs `python build.py`; no re-fetch is required.
+enabled: true
+label: Statistical Inference   # shown on the Research page
+
+subfields:
+  - Statistics and Probability
+
+topics:              # OpenAlex topic IDs (https://openalex.org/topics)
+  - T10136           # Statistical Methods and Inference
+  - T10243           # Statistical Methods and Bayesian Inference
+  - T12056           # Markov Chains and Monte Carlo Methods
+  - T11303           # Bayesian Modeling and Causal Inference
+  - T12814           # Gaussian Processes and Bayesian Inference
+
+terms:
+  # inference
+  - statistical inference
+  - selective inference
+  - post-selection
+  - causal inference
+  - counterfactual inference
+  - bayesian inference
+  - variational inference
+  - prediction-powered
+  # testing
+  - hypothesis test
+  - hypotheses test
+  - two-sample
+  - independence test
+  - sequential test
+  - multiple testing
+  - false discovery
+  - p-value
+  - e-value
+  - e-process
+  - anytime-valid
+  - anytime valid
+  - permutation
+  - exchangeab
+  # uncertainty quantification
+  - conformal
+  - prediction set
+  - prediction interval
+  - confidence set
+  - confidence interval
+  - confidence sequence
+  - confidence bound
+  - coverage
+  - uncertainty quantification
+  - calibrat
+  - credal
+  - imprecise probab
+  - risk control
+  - risk-control
+  - distribution-free
+  - distribution free
+  - statistically valid
+  - bootstrap
+  # learning theory
+  - generalization bound
+  - pac-bayes

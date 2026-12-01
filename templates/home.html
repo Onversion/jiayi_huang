@@ -1,0 +1,348 @@
+{% extends 'base.html' %}
+{% block title %}Jiayi Huang | KCL{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{base}}assets/home/home.css">{% endblock %}
+{% block content %}
+<div class="personal-home">
+<table style="width:100%;max-width:1000px;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
+    <tr style="padding:0px">
+      <td style="padding:0px">
+        <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
+          <tr style="padding:0px">
+            <td style="padding:2.5%;width:70%;vertical-align:middle">
+              <p style="text-align:center">
+                <name>Jiayi Huang</name>
+              </p>
+              <p style="text-align:center">
+                <name style="font-family: 'STKaiti'; font-size: 24px;">黄嘉毅</name>
+              </p>
+              <p>
+                I am currently pursuing the Ph.D. degree in information engineering at <a href="https://www.kcl.ac.uk/">King's College London</a>, U.K., supervised by <a href="https://sites.google.com/view/osvaldosimeone/home">Prof. Osvaldo Simeone</a>. Previousely, I received my M.Eng. degree in <a href="https://www2.scut.edu.cn/ee/"> Electronics and Communication Engineering</a> from <a href="https://www.scut.edu.cn/new/">South China University of Technology</a> in 2022, where I was advised by <a href="https://scholar.google.com/citations?user=XmHS0NUAAAAJ&hl=en&oi=ao">Prof. Jie Tang</a> and <a href="https://scholar.google.com/citations?user=rTcTr_cAAAAJ&hl=en">Dr. Arman Shojaeifard</a>.
+              </p>
+              <p>
+                I've had the privilege of collaborating with <a href="https://nicolapaoletti.com/">Dr. Nicola Paoletti</a> from the <a href="https://www.kcl.ac.uk/informatics">Department of Informatics</a> at King's and <a href="https://scholar.google.com/citations?user=0Ap-yfYAAAAJ&hl=en">Dr. Sangwoo Park</a> from <a href="https://www.imperial.ac.uk/">Imperial College London</a>.
+              </p>
+              <p style="text-align:center">
+                <a href="mailto:jiayi.3.huang@kcl.ac.uk">Email</a> &nbsp/&nbsp
+                <!-- <a href="data/Minghui_cv.pdf">CV</a> &nbsp/&nbsp -->
+                <a href="https://scholar.google.com/citations?user=-wciTDYAAAAJ&hl=en">Google Scholar</a> &nbsp/&nbsp
+                <a href="https://github.com/Onversion">Github</a> &nbsp/&nbsp
+                <a href="https://www.linkedin.com/in/jiayi-huang-716411201/">LinkedIn</a>
+              </p>
+            </td>
+            <td style="padding:2.5%;width:45%;max-width:45%">
+              <a href="{{base}}assets/home/images/me.png"><img style="width:80%;max-width:100%" alt="profile photo" src="{{base}}assets/home/images/me.png" class="hoverZoomLink"></a>
+            </td>
+          </tr>
+        </tbody></table>
+        <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
+          <tr>
+              <td style="padding:20px;width:100%;vertical-align:middle">
+              <heading>News</heading>
+              <div class="news">
+              <ul style="text-align:justify;height: 150px;">
+              <li class="font"><font color="red">[2026.05]  <a target="_blank" href="https://arxiv.org/pdf/2605.10351">[PhD Thesis]</a> Foundations of Reliable Inference: Reliability-Efficiency Co-Design </font></li>
+              <li class="font">[2026.05]  <a target="_blank" href="https://arxiv.org/pdf/2602.13660">OCE-RCPS</a> was accepted by <a target="_blank" href="https://eusipco2026.org/">EUSIPCO 2026</a>. </font></li>
+              <li class="font">[2025.10]  <a target="_blank" href="https://arxiv.org/pdf/2510.17543">CAb model cascading</a> has been posted on arXiv and submitted to IEEE Trans. Pattern Anal. Mach. Intell.</font></li>
+              <li class="font">[2025.10]  <a target="_blank" href="https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=11235954">SCBNN-OCM</a> was accepted by <a target="_blank" href="https://signalprocessingsociety.org/publications-resources/ieee-transactions-signal-processing">IEEE Trans. Signal Process</a>.</font></li>  
+              <li class="font">[2025.03]  <a target="_blank" href="https://ieeexplore.ieee.org/stamp/stamp.jsp?arnumber=11227300">CD-CI</a> was accepted by <a target="_blank" href="https://2025.ijcnn.org">IJCNN 2025</a>(oral, invited paper).</font></li>  
+              <li class="font">[2023.05]  <a target="_blank" href="https://ieeexplore.ieee.org/stamp/stamp.jsp?arnumber=10285894">CBNN</a> was accepted by <a target="_blank" href="https://signalprocessingsociety.org/event-names/mlsp">MLSP 2023</a>.</font></li>  
+              </ul>
+              </div>
+            </td>
+          </tr>
+        </tbody></table>
+
+        <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
+          <tr>
+          <td style="padding:20px;width:100%;vertical-align:middle">
+            <heading>Research</heading>
+            <p>
+              My research focuses on reliable inference, with a particular emphasis on the co-design of reliability and efficiency through Bayesian learning, conformal prediction, and collaborative inference. Prior to this, I worked on the system-level performance analysis of UAV-assisted communication systems.
+            </p>
+          </td>
+        </tr>
+      </tbody></table>
+        <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
+
+<tr onmouseout="thesis_stop()" onmouseover="thesis_start()">
+  <td style="padding:20px;width:25%;vertical-align:middle">
+    <div class="one">
+      <div class="two" id='ca_image'>
+      <img src="{{base}}assets/home/images/thesis_overview.jpg" width="260"></div>
+      <img src='{{base}}assets/home/images/thesis_overview.jpg' width="200">
+    </div>
+    <script type="text/javascript">
+      function tcd_start() {
+        document.getElementById('thesis_image').style.opacity = "1";
+      }
+
+      function tcd_stop() {
+        document.getElementById('thesis_image').style.opacity = "0";
+      }
+      tcd_stop()
+    </script>
+  </td>
+  <td style="padding:20px;width:75%;vertical-align:middle">
+    <a href="https://arxiv.org/pdf/2605.10351">
+      <papertitle>Foundations of Reliable Inference: Reliability-Efficiency Co-Design</papertitle>
+    </a>
+    <br>
+    <strong>Jiayi Huang</strong>
+    <br>
+    <em>PhD Thesis</em> &nbsp
+    <br>
+    <a href="https://arxiv.org/abs/2605.10351"> arXiv </a>
+    <p></p>
+    <p>
+    Reliable inference requires that artificial intelligence (AI) models provide trustworthy uncertainty estimates, not merely accurate predictions. Recent advances in Bayesian learning have made significant progress toward this goal, and growing concerns about computational overhead have jointly shifted the design criterion from reliability alone to the co-design of reliability and efficiency, i.e., reducing computational overhead while preserving trustworthy uncertainty quantification. This thesis develops a unified framework from two perspectives to address the central question: <em> can we efficiently perform reliable inference? </em>
+  </td>
+</tr>
+
+
+
+<tr onmouseout="OCE_RCPS_stop()" onmouseover="OCE_RCPS_start()">
+  <td style="padding:20px;width:25%;vertical-align:middle">
+    <div class="one">
+      <div class="two" id='ca_image'>
+      <img src="{{base}}assets/home/images/OCE_RCPS.jpg" width="170"></div>
+      <img src='{{base}}assets/home/images/OCE_RCPS.jpg' width="170">
+    </div>
+    <script type="text/javascript">
+      function tcd_start() {
+        document.getElementById('ca_image').style.opacity = "1";
+      }
+
+      function tcd_stop() {
+        document.getElementById('ca_image').style.opacity = "0";
+      }
+      tcd_stop()
+    </script>
+  </td>
+  <td style="padding:20px;width:75%;vertical-align:middle">
+    <a href="https://arxiv.org/abs/2602.13660">
+      <papertitle>Optimized Certainty Equivalent Risk-Controlling Prediction Sets</papertitle>
+    </a>
+    <br>
+    <strong>Jiayi Huang</strong>,
+    <a href="https://www.afarzaneh.com/">Amirmohammad Farzaneh</a>,
+    <a href="https://sites.google.com/view/osvaldosimeone/home">Osvaldo Simeone</a>
+    <br>
+    <em>EUSIPCO</em>, 2026 &nbsp
+    <br>
+    <a href="https://arxiv.org/abs/2602.13660">arXiv</a>
+    /
+    <a href="https://github.com/kclip/OCE-RCPS/">code</a>
+    <p></p>
+    <p>
+    We introduce optimized certainty equivalent RCPS (OCE-RCPS), a novel framework that provides high-probability guarantees on general optimized certainty equivalent (OCE) risk measures, including conditional value-at-risk (CVaR) and entropic risk. The proposed OCE-RCPS succeeds in capturing tail behavior and worst-case scenarios that are crucial in high-stakes settings.
+    </p>
+  </td>
+</tr>
+
+      
+<tr onmouseout="CA_stop()" onmouseover="CA_start()">
+  <td style="padding:20px;width:25%;vertical-align:middle">
+    <div class="one">
+      <div class="two" id='ca_image'>
+      <img src="{{base}}assets/home/images/CAb_1.jpg" width="160"></div>
+      <img src='{{base}}assets/home/images/CAb_1.jpg' width="160">
+    </div>
+    <script type="text/javascript">
+      function tcd_start() {
+        document.getElementById('ca_image').style.opacity = "1";
+      }
+
+      function tcd_stop() {
+        document.getElementById('ca_image').style.opacity = "0";
+      }
+      tcd_stop()
+    </script>
+  </td>
+  <td style="padding:20px;width:75%;vertical-align:middle">
+    <a href="https://arxiv.org/pdf/2510.17543">
+      <papertitle>Reliable Inference in Edge-Cloud Model Cascades via Conformal Alignment</papertitle>
+    </a>
+    <br>
+    <strong>Jiayi Huang</strong>,
+    <a href="https://scholar.google.com/citations?user=0Ap-yfYAAAAJ&hl=en">Sangwoo Park</a>,
+    <a href="https://nicolapaoletti.com/">Nicola Paoletti</a>,
+    <a href="https://sites.google.com/view/osvaldosimeone/home">Osvaldo Simeone</a>
+    <br>
+    <em>Submitted to IEEE Trans. Pattern Anal. Mach. Intell.</em>&nbsp
+    <br>
+    <a href="https://arxiv.org/pdf/2510.17543">arXiv</a>
+    /
+    <a href="https://github.com/kclip/Edge-Cloud-Conformal-Alignment">code</a>
+    <p></p>
+    <p>
+    We study edge-cloud cascades that must preserve conditional coverage: whenever the edge returns a prediction set, it should contain the true label with a user-specified probability, as if produced by the cloud model. We formalize conditional coverage with respect to the cloud predictive distribution, and introduce a conformal alignment-based (CAb) cascading mechanism that certifies this property with user control over the risk level. Our method casts escalation from edge to cloud models as a multiple-hypothesis testing (MHT) problem, tailoring conformal alignment (CA) to select which inputs can be safely handled at the edge.
+    </p>
+  </td>
+</tr>
+
+
+<tr onmouseout="tcd_stop()" onmouseover="tcd_start()">
+  <td style="padding:20px;width:25%;vertical-align:middle">
+    <div class="one">
+      <div class="two" id='cd_ci_image'>
+      <img src="{{base}}assets/home/images/CD-CI_1.jpg" width="160"></div>
+      <img src='{{base}}assets/home/images/CD-CI_1.jpg' width="160">
+    </div>
+    <script type="text/javascript">
+      function tcd_start() {
+        document.getElementById('cd_ci_image').style.opacity = "1";
+      }
+
+      function tcd_stop() {
+        document.getElementById('cd_ci_image').style.opacity = "0";
+      }
+      tcd_stop()
+    </script>
+  </td>
+  <td style="padding:20px;width:75%;vertical-align:middle">
+    <a href="https://arxiv.org/pdf/2501.06066">
+      <papertitle>Distilling Calibration via Conformalized Credal Inference</papertitle>
+    </a>
+    <br>
+    <strong>Jiayi Huang</strong>,
+    <a href="https://scholar.google.com/citations?user=0Ap-yfYAAAAJ&hl=en">Sangwoo Park</a>,
+    <a href="https://nicolapaoletti.com/">Nicola Paoletti</a>,
+    <a href="https://sites.google.com/view/osvaldosimeone/home">Osvaldo Simeone</a>
+    <br>
+    <em>IJCNN</em>, 2025 (oral, invited paper) &nbsp
+    <br>
+    <a href="https://arxiv.org/pdf/2501.06066">arXiv</a>
+    /
+    <a href="https://github.com/kclip/Distilling-Calibration">code</a>
+    <p></p>
+    <p>
+    We propose a novel, low-complexity calibration method specifically designed for edge AI deployment, namely Conformalized Distillation for Credal Inference (CD-CI).
+    </p>
+  </td>
+</tr>
+
+
+
+<tr onmouseout="tcd_stop()" onmouseover="tcd_start()">
+  <td style="padding:20px;width:25%;vertical-align:middle">
+    <div class="one">
+      <img src="{{base}}assets/home/images/standard_learning.jpg" width="170">
+      <img id='scbnn_ocm' src='{{base}}assets/home/images/scbnn_ocm.jpg' width="170">
+    </div>
+    <script type="text/javascript">
+      function tcd_start() {
+        document.getElementById('scbnn_ocm').style.opacity = "1";
+      }
+
+      function tcd_stop() {
+        document.getElementById('scbnn_ocm').style.opacity = "1";
+      }
+      tcd_stop()
+    </script>
+  </td>
+  <td style="padding:20px;width:75%;vertical-align:middle">
+    <a href="https://arxiv.org/pdf/2404.11350">
+      <papertitle>Calibrating Bayesian Learning via Regularization, Confidence Minimization, and Selective Inference</papertitle>
+    </a>
+    <br>
+    <strong>Jiayi Huang</strong>,
+    <a href="https://scholar.google.com/citations?user=0Ap-yfYAAAAJ&hl=en">Sangwoo Park</a>,
+    <a href="https://sites.google.com/view/osvaldosimeone/home">Osvaldo Simeone</a>
+    <br>
+    <em>Accepted by IEEE Trans. Signal Process.</em> &nbsp
+    <br>
+    <a href="https://arxiv.org/pdf/2404.11350">arXiv</a>
+    /
+    <a href="https://github.com/kclip/Calibrating-Bayesian-Learning">code</a>
+    <p></p>
+    <p>
+    A well-calibrated AI model must correctly report its accuracy on in-distribution (ID) inputs, while also enabling the detection of out-of-distribution (OOD) inputs. We propose an extension of VI-based BNN learning that integrates calibration regularization for improved ID performance, out-of-distribution confidence minimization (OCM) for OOD detection, and selective calibration to ensure a synergistic use of calibration regularization and OCM. This approach is termed Selective Calibration-Regularized Bayesian Neural Network incorporating OCM (SCBNN-OCM).
+    </p>
+  </td>
+</tr>
+
+<tr onmouseout="cbnn_stop()" onmouseover="cbnn_start()">
+  <td style="padding:20px;width:25%;vertical-align:middle">
+    <div class="one">
+      <div class="two" id='cbnn_image'>
+      <img src="{{base}}assets/home/images/cabnn.jpg" width="160"></div>
+      <img src='{{base}}assets/home/images/cabnn.jpg' width="160">
+    </div>
+    <script type="text/javascript">
+      function cbnn_start() {
+        document.getElementById('cbnn_image').style.opacity = "1";
+      }
+
+      function cbnn_stop() {
+        document.getElementById('cbnn_image').style.opacity = "0";
+      }
+      cbnn_stop()
+    </script>
+  </td>
+  <td style="padding:20px;width:75%;vertical-align:middle">
+    <a href="https://ieeexplore.ieee.org/stamp/stamp.jsp?arnumber=10285894">
+      <papertitle>Calibration-Aware Bayesian Learning</papertitle>
+    </a>
+    <br>
+    <strong>Jiayi Huang</strong>,
+    <a href="https://scholar.google.com/citations?user=0Ap-yfYAAAAJ&hl=en">Sangwoo Park</a>,
+    <a href="https://sites.google.com/view/osvaldosimeone/home">Osvaldo Simeone</a>
+    <br>
+    <em>MLSP</em>, 2023 &nbsp
+    <br>
+    <a href="https://arxiv.org/pdf/2305.07504">arXiv</a>
+    /
+    <a href="https://github.com/kclip/Calibrating-Bayesian-Learning">code</a>
+    <p></p>
+    <p>
+    To quantify epistemic uncertainty, we propose an integrated framework, referred to as calibration-aware Bayesian neural networks (CA-BNNs), that applies data-dependent and data-independent regularizers while optimizing over a variational distribution as in Bayesian learning.
+    </p>
+  </td>
+</tr>
+
+
+<!-- <table width="100%" align="center" border="0" cellspacing="0" cellpadding="20"><tbody>
+  <tr>
+    <td>
+      <heading>Academic Services</heading>
+      <p><font size="4"><b>Conference Program Committee Member</b></font></p>
+    <table>
+      <tr><td>CVPR</td><td>&nbsp;&nbsp;&nbsp;&nbsp;2022&nbsp;-&nbsp;2024</td></tr>
+      <tr><td>ICCV</td><td>&nbsp;&nbsp;&nbsp;&nbsp;2023</td></tr>
+      <tr><td>ECCV</td><td>&nbsp;&nbsp;&nbsp;&nbsp;2024</td></tr>
+      <tr><td>ACM MM</td><td>&nbsp;&nbsp;&nbsp;&nbsp;2024</td></tr>
+      <tr><td>NeurIPS</td><td>&nbsp;&nbsp;&nbsp;&nbsp;2023,&nbsp;2024</td></tr>
+      <tr><td>ICLR</td><td>&nbsp;&nbsp;&nbsp;&nbsp;2023,&nbsp;2024</td></tr>
+      <tr><td>ACCV</td><td>&nbsp;&nbsp;&nbsp;&nbsp;2024</td></tr>
+      <tr><td>ICASSP</td><td>&nbsp;&nbsp;&nbsp;&nbsp;2023,&nbsp;2024</td></tr>
+      <tr><td>IJCNN</td><td>&nbsp;&nbsp;&nbsp;&nbsp;2020&nbsp;-&nbsp;2024</td></tr>
+    </table>
+      <p><font size="4"><b>Journal Reviewer</b></font></p>
+      <p>T-NNLS, T-Cyb, PR, NeuNet, Neucom, ASOC, EAAI, IJCV</p>
+    </td>
+  </tr>
+</tbody></table> -->
+
+
+<table width="100%" align="center" border="0" cellspacing="0" cellpadding="20">
+  <tr>
+    <td>
+    <br>
+    <p align="right">
+      <font size="2">
+      Yep it's another <a href="https://jonbarron.info">Jon Barron</a> website. <br>
+      Last updated May 2026.
+  </font>
+    </p>
+    </td>
+  </tr>
+</table>
+
+
+
+
+      </td>
+    </tr>
+  </table>
+</div>
+{% endblock %}

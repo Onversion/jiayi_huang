@@ -1,0 +1,45 @@
+# Essential readings pinned at the top of the Research page, in this order.
+# Fields: title, authors, publisher (venue + year), url, image (path under the site root, optional),
+#         type (short tag such as Book / Paper, optional), description (1-2 sentences, optional).
+- title: Machine Learning for Engineers
+  authors: Osvaldo Simeone
+  publisher: Cambridge University Press, 2022
+  url: 'https://www.cambridge.org/core/books/machine-learning-for-engineers/7FD8622836CAFCF5EDB169E7DC8A1ED4'
+  image: assets/books/machine-learning-for-engineers.jpg
+  type: Book
+  description: An introduction to machine learning written for engineers, developing frequentist and Bayesian learning, supervised and unsupervised methods, and probabilistic models from first principles.
+- title: 'Probabilistic Machine Learning: An Introduction'
+  authors: Kevin P. Murphy
+  publisher: MIT Press, 2022
+  url: 'https://probml.github.io/pml-book/book1.html'
+  image: assets/books/probabilistic-ml-introduction.jpg
+  type: Book
+  description: A comprehensive introduction to machine learning through the lens of probabilistic modelling and Bayesian decision theory, covering foundations, linear models, deep neural networks and nonparametric methods.
+- title: Theoretical Foundations of Conformal Prediction
+  authors: Anastasios N. Angelopoulos, Rina Foygel Barber, Stephen Bates
+  publisher: arXiv:2411.11824, 2024
+  url: 'https://arxiv.org/abs/2411.11824'
+  image: assets/books/theoretical-foundations-conformal-prediction.jpg
+  type: Book
+  description: A book on conformal prediction and related techniques built on permutation tests and exchangeability, teaching the core technical arguments behind its finite-sample, distribution-free guarantees.
+- title: Hypothesis Testing with E-values
+  authors: Aaditya Ramdas, Ruodu Wang
+  publisher: arXiv:2410.23614, 2024
+  url: 'https://arxiv.org/abs/2410.23614'
+  image: assets/books/hypothesis-testing-e-values.jpg
+  type: Book
+  description: A unified treatment of e-values in hypothesis testing, from fundamental concepts to universal inference, log-optimality, e-processes and multiple testing.
+- title: 'Conformal Prediction Through the Lens of Hypothesis Testing: Universality, Impossibility, and Optimality'
+  authors: Ryan J. Tibshirani, Rina Foygel Barber, Aaditya Ramdas
+  publisher: arXiv:2608.27310, 2026
+  url: 'https://arxiv.org/abs/2608.27310'
+  image: assets/books/conformal-prediction-hypothesis-testing.jpg
+  type: Paper
+  description: Casts conformal prediction as the inversion of a permutation test for exchangeability, and uses this duality with hypothesis testing to derive universality, impossibility and optimality results.
+- title: Testing Statistical Hypotheses (4th ed.)
+  authors: E. L. Lehmann, Joseph P. Romano
+  publisher: Springer, 2022
+  url: 'https://link.springer.com/book/10.1007/978-3-030-70578-7'
+  image: assets/books/testing-statistical-hypotheses.jpg
+  type: Book
+  description: The classic graduate reference on the theory of hypothesis testing, from optimal tests, unbiasedness and invariance to large-sample theory and multiple testing.

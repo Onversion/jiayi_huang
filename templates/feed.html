@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}Research | {{profile.name}}{% endblock %}
+{% block content %}
+{% if books %}
+<section class="books" aria-label="Essential readings">
+  <heading>Essential Readings</heading>
+  <p class="books__intro">Foundational books and papers I find useful in reliable inference, Bayesian learning and conformal prediction.</p>
+  <ol class="books__list">
+  {% for bk in books %}
+    <li class="book">
+      {% if bk.image %}<a class="book__cover" href="{{bk.url or '#'}}"><img src="{% if bk.image.startswith('http') %}{{bk.image}}{% else %}{{base}}{{bk.image}}{% endif %}" alt="{{bk.title}}" loading="lazy"></a>{% endif %}
+      <div class="book__text">
+        {% if bk.url %}<a href="{{bk.url}}"><papertitle>{{bk.title}}</papertitle></a>{% else %}<papertitle>{{bk.title}}</papertitle>{% endif %}{% if bk.type or bk.topic %} <span class="tag">{{bk.type or bk.topic}}</span>{% endif %}<br>
+        {{bk.authors}}<br><em>{{bk.publisher}}</em>
+        {% if bk.description %}<p class="book__desc">{{bk.description}}</p>{% endif %}
+      </div>
+    </li>
+  {% endfor %}
+  </ol>
+</section>
+{% endif %}
+<div class="section">
+  <heading>Research</heading>
+  <p class="intro">{% if topic_label %}Recent publications on <span class="tag topic-tag">{{topic_label}}</span> from the scholars I follow, updated daily from OpenAlex.{% else %}Publications and news from the scholars I follow.{% endif %}</p>
+  <input id="search" placeholder="Search papers, authors or topics" aria-label="Search research">
+  <select id="kind" aria-label="Filter type"><option value="">All updates</option><option>Publication</option><option>Lab News</option></select>
+</div>
+{% include 'items.html' %}
+{% endblock %}

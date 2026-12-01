@@ -1,0 +1,20 @@
+/* Personal homepage styles (from jiayi_huang.github.io), scoped to .personal-home */
+.personal-home { max-width: 1000px; margin: 0 auto; color: #000; line-height: 1.4; }
+.personal-home a { color: #1772d0; text-decoration: none; }
+.personal-home a:focus,
+.personal-home a:hover { color: #f09228; text-decoration: none; }
+.personal-home, .personal-home td, .personal-home th, .personal-home tr,
+.personal-home p, .personal-home a, .personal-home strong, .personal-home li {
+  font-family: 'Lato', Verdana, Helvetica, sans-serif;
+  font-size: 14px;
+}
+.personal-home heading { font-family: 'Lato', Verdana, Helvetica, sans-serif; font-size: 22px; }
+.personal-home papertitle { font-family: 'Lato', Verdana, Helvetica, sans-serif; font-size: 14px; font-weight: 700; }
+.personal-home name { font-family: 'Lato', Verdana, Helvetica, sans-serif; font-size: 32px; }
+.personal-home .one { width: 160px; height: 160px; position: relative; }
+.personal-home .two { width: 160px; height: 160px; position: absolute; transition: opacity .2s ease-in-out; }
+.personal-home .fade { transition: opacity .2s ease-in-out; }
+.personal-home span.highlight { background-color: #ffffd0; }
+.personal-home .news { width: auto; max-width: 100%; height: 150px; overflow-y: scroll; }
+.personal-home img { max-width: 100%; height: auto; }
+@media (max-width: 600px) { .personal-home td { padding-left: 0 !important; padding-right: 0 !important; } .personal-home .news ul { padding-left: 20px; } }

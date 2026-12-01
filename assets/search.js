@@ -1,0 +1,1 @@
+const q=document.querySelector('#search'),k=document.querySelector('#kind');function filter(){document.querySelectorAll('.searchable').forEach(e=>{e.hidden=!(e.textContent.toLowerCase().includes((q?.value||'').toLowerCase())&&(!k?.value||e.dataset.kind===k.value));});}q?.addEventListener('input',filter);k?.addEventListener('change',filter);
