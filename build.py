@@ -30,11 +30,23 @@ def render(path,template,**kw):
     dest.write_text(env.get_template(template).render(profile=profile,scholars=scholars,lookup=lookup,**kw),encoding='utf-8')
 render('index.html','home.html',base='./',page='home')
 render('scholars/index.html','scholars.html',base='../',page='scholars')
-# The same paper can be fetched once per followed co-author: show it once on the Research page, listing every followed author.
+# Research page: the newest `per_scholar` relevant publications of each followed scholar (0 = all of them).
+# The same paper can be fetched once per followed co-author: show it once, listing every followed author.
+per_scholar=int(topic_filter.get('per_scholar') or 0)
+picked=[]
+for s in scholars:
+    pubs=[u for u in updates if u['scholar']==s['id'] and u.get('kind')=='Publication']
+    picked+=pubs[:per_scholar] if per_scholar else pubs
+picked+=[u for u in updates if u.get('kind')!='Publication']   # Lab News is never limited
 feed,seen=[],{}
-for u in updates:
-    if u['key'] in seen: seen[u['key']]['scholars'].append(u['scholar']); continue
+for u in sorted(picked,key=lambda u:u.get('date',''),reverse=True):
+    if u['key'] in seen:
+        if u['scholar'] not in seen[u['key']]['scholars']: seen[u['key']]['scholars'].append(u['scholar'])
+        continue
     seen[u['key']]=dict(u,scholars=[u['scholar']]); feed.append(seen[u['key']])
+# A followed co-author of a picked paper is listed on it too (even if it was not their own pick).
+for u in updates:
+    if u['key'] in seen and u['scholar'] not in seen[u['key']]['scholars']: seen[u['key']]['scholars'].append(u['scholar'])
 render('feed/index.html','feed.html',base='../',page='feed',updates=feed,books=books,topic_label=topic_filter.get('label') if topic_filter.get('enabled') else '')
 for s in scholars:
     render(f"scholars/{s['id']}/index.html",'detail.html',base='../../',page='scholars',s=s,updates=[u for u in updates if u['scholar']==s['id']])

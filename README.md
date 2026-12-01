@@ -8,7 +8,7 @@
   - 姓名下方显示机构和 2–3 个**研究方向**标签（取自 Google Scholar 关键词）
   - 点击 **"Recent research →"** → Google Scholar 主页
   - 点击**头像** → 站内学者详情页（显示该学者在 Research 中的论文）
-- **Research**：顶部是单栏的 **Essential Readings** 固定栏（领域基础读物，书和论文都可以，每条配封面/首页图和简介，不受搜索影响）；下方是所关注学者的最新论文与新闻（OpenAlex + RSS 每天自动更新），**只显示与 Statistical Inference 相关的论文**（见 `config/topic_filter.yml`），同一篇论文有多位关注学者合著时只显示一次并列出全部作者，支持搜索和按类型筛选。
+- **Research**：顶部是单栏的 **Essential Readings** 固定栏（领域基础读物，书和论文都可以，每条配封面/首页图和简介，不受搜索影响）；下方是所关注学者的最新论文与新闻（OpenAlex + RSS 每天自动更新），**每位关注学者只显示其最新一篇与 Statistical Inference 相关的论文**（见 `config/topic_filter.yml` 的 `per_scholar`），同一篇论文有多位关注学者合著时只显示一次并列出全部作者，支持搜索和按类型筛选。
 
 ## 本地预览
 
@@ -102,9 +102,9 @@ Essential Readings 按文件中的顺序以单栏显示在 Research 页顶部。
 - 其 OpenAlex 主题 ID 在 `topics` 中（默认包含 Statistical Methods and Inference、Statistical Methods and Bayesian Inference 等）；
 - 标题或 OpenAlex 关键词中包含 `terms` 里的任一词组（如 conformal、hypothesis test、e-value、selective inference、uncertainty quantification、calibrat、credal、pac-bayes 等）。
 
-摘要不参与匹配（摘要中常见的 "inference" 会误伤 LLM 推理等无关论文）。RSS 的 Lab News 不过滤。`enabled: false` 关闭过滤；`label` 为 Research 栏说明文字中显示的主题名。修改此文件后只需重新 `python build.py`，无需重新抓取数据。
+摘要不参与匹配（摘要中常见的 "inference" 会误伤 LLM 推理等无关论文）。RSS 的 Lab News 不过滤。`enabled: false` 关闭过滤；`label` 为 Research 栏说明文字中显示的主题名；`per_scholar` 为 Research 列表中每位学者最多显示的论文数（默认 1，取最新的；设为 0 则显示全部匹配论文）。学者详情页不受 `per_scholar` 限制，显示该学者全部匹配论文。修改此文件后只需重新 `python build.py`，无需重新抓取数据。
 
-以 2026-12 的真实 OpenAlex 数据测试（当时为 16 位学者，尚未加入 Adam Fisch）：共 744 篇近期论文，过滤后保留约一半，去重后 Research 列表显示 365 条。被排除的主要是纯工程、系统、视觉等方向的论文，以及同名作者混入的无关论文。
+以 2026-12 的真实 OpenAlex 数据测试：18 位学者共 781 条记录，主题过滤后保留约一半；按 `per_scholar: 1` 后 Research 列表显示 16 条（Sangwoo Park 未配置 OpenAlex；Simeone 与 Farzaneh 的最新论文为合著，合并为一条）。被排除的主要是纯工程、系统、视觉等方向的论文，以及同名作者混入的无关论文。
 
 ## 访客地球（MapMyVisitors）
 

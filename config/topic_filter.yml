@@ -7,6 +7,7 @@
 # Changing this file only needs `python build.py`; no re-fetch is required.
 enabled: true
 label: Statistical Inference   # shown on the Research page
+per_scholar: 1   # Research page shows each scholar's newest N matching papers; 0 = show all matches
 
 subfields:
   - Statistics and Probability
