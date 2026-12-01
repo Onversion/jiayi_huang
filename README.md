@@ -110,7 +110,7 @@ Essential Readings 按文件中的顺序以单栏显示在 Research 页顶部。
 
 - 地球显示在所有页面正文的右下方，因此访问任何页面都会被统计。
 - 仅在正式部署的网站上加载；本地 `file://` 或 `localhost` 预览不加载，避免报错和记录虚假访问。
-- 插件通常绑定注册时填写的网站地址。若本站部署地址与原主页（`https://onversion.github.io/jiayi_huang.github.io/`）不同，请在 MapMyVisitors 后台确认新地址的访问是否被统计；如未统计，为新地址重新注册插件，并把新 ID 填入 `visitor_globe`。
+- 当前插件 ID（`PvWOi1RrlwMh_YpFD4PF6gMxmUXALFLTnTeZ9ORfQWY`）是为本站地址 `https://onversion.github.io/jiayi_huang/` 注册的。若以后更换网址，需在 MapMyVisitors 为新地址重新注册，并把新 ID 填入 `visitor_globe`（只填嵌入代码中 `d=` 后面的值）。
 
 ## 部署
 
