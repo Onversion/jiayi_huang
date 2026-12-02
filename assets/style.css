@@ -66,6 +66,7 @@ details p{text-align:justify}
    column (same box as main) instead of the window edge. */
 .globe-row--content{max-width:1100px;margin:0 auto;padding:0 16px}
 .globe-row--content .visitor-globe{max-width:100%;margin-right:0}
+.visitor-globe a{display:block}
 .visitor-globe canvas{display:block;width:100%;aspect-ratio:1;cursor:grab}
 .visitor-globe canvas:active{cursor:grabbing}
 
