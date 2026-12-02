@@ -31,18 +31,16 @@
 // Shown at the bottom-right of every page, outside the content column.
 // Load the MapMyVisitors map image only on the deployed site, so local
 // previews (file:// or localhost) don't record fake visits. Loading the
-// image itself is what counts the visit.
+// image itself is what counts the visit. t=n hides the visit count in the
+// image, and there is no link to the public stats page, so only the owner
+// (logged in to MapMyVisitors) can see the numbers.
 (function(){
   var h=location.hostname;
   if(!/^https?:$/.test(location.protocol)||h==='localhost'||h==='127.0.0.1'||h==='')return;
-  var a=document.createElement('a');
-  a.href='{{profile.visitor_map_link}}';
-  a.title='Visit tracker';
   var img=document.createElement('img');
-  img.src='https://mapmyvisitors.com/map.png?d={{profile.visitor_map}}&cl=ffffff';
+  img.src='https://mapmyvisitors.com/map.png?d={{profile.visitor_map}}&cl=ffffff&t=n';
   img.alt='Visitor map';
-  a.appendChild(img);
-  document.getElementById('visitor-map').appendChild(a);
+  document.getElementById('visitor-map').appendChild(img);
 })();
 </script>
 {% endif %}

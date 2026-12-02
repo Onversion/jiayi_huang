@@ -1,8 +1,6 @@
 # Shown in the browser tab title.
 name: Jiayi Huang
-# MapMyVisitors visitor map (image version). From its embed code:
-#   visitor_map:      the d= value in the <img src="...map.png?d=...">
-#   visitor_map_link: the <a href="..."> stats page
-# Leave visitor_map empty to hide the map.
+# MapMyVisitors visitor map (image version): the d= value in its embed code's
+# <img src="...map.png?d=...">. Leave empty to hide the map.
+# The visit count is hidden and the map does not link to the public stats page.
 visitor_map: oBC8rXDy3uoIjJfpowahJAZOUj73ZBfBMpoDIs2zHww
-visitor_map_link: https://mapmyvisitors.com/web/1c9so
