@@ -20,13 +20,13 @@ python build.py
 python -m http.server 8000 --directory site
 ```
 
-打开 http://localhost:8000。本地预览时不会加载访客地图（见下文），这是正常的。Research 列表需要先运行更新（见“部署”）才会有内容。
+打开 http://localhost:8000。本地预览时访客地球能显示，但不会计数（见下文），这是正常的。Research 列表需要先运行更新（见“部署”）才会有内容。
 
 ## 如何修改内容
 
 | 想改什么 | 改哪里 |
 | --- | --- |
-| 浏览器标签显示的姓名、访客地图 ID | `config/profile.yml` |
+| 浏览器标签显示的姓名、网站地址、GoatCounter 代码 | `config/profile.yml` |
 | Home 页内容（介绍、News、Research、论文） | `templates/home.html` |
 | 关注的学者 | `config/scholars.yml` |
 | 学者头像 | `assets/scholars/` |
@@ -35,7 +35,7 @@ python -m http.server 8000 --directory site
 | Scholars 卡片墙 / 学者详情页 / Research 列表的结构 | `templates/scholars.html`、`templates/detail.html`、`templates/feed.html`、`templates/items.html` |
 | 全站样式（Scholars、Research 与 Home 风格一致） | `assets/style.css` |
 | Home 页样式 | `assets/home/home.css` |
-| 导航栏、访客地图等公共结构 | `templates/base.html` |
+| 导航栏、访客地球等公共结构 | `templates/base.html` |
 | Home 页图片（头像、论文配图） | `assets/home/images/` |
 
 所有配置文件请以 UTF-8 编码保存。修改后重新运行 `python build.py`。
@@ -43,7 +43,8 @@ python -m http.server 8000 --directory site
 ### `config/profile.yml`
 
 - `name`：显示在浏览器标签标题中。
-- `visitor_map`：MapMyVisitors 访客地图 ID（图片版嵌入代码中 `map.png?d=` 后面的值），留空则不显示访客地图。
+- `site_url`：网站正式地址。
+- `goatcounter`：GoatCounter 站点代码（`https://xxx.goatcounter.com` 中的 `xxx`），留空则不显示访客地球、也不计数；`goatcounter_since`：从哪天起统计访客国家。
 
 ### `config/scholars.yml`
 
@@ -108,21 +109,28 @@ Essential Readings 按文件中的顺序以单栏显示在 Research 页顶部。
 
 以 2026-12 的真实 OpenAlex 数据测试：18 位学者共 781 条记录，主题过滤后保留约一半；按 `per_scholar: 1` 后 Research 列表显示 16 条（Sangwoo Park 未配置 OpenAlex；Simeone 与 Farzaneh 的最新论文为合著，合并为一条）。被排除的主要是纯工程、系统、视觉等方向的论文，以及同名作者混入的无关论文。
 
-## 访客地图（MapMyVisitors）
+## 访客地球（GoatCounter）
 
-- 使用 MapMyVisitors 的**图片版平面地图**（不用 JavaScript 版或地球版）：浏览器加载 `map.png` 这一张图片时即完成计数，不依赖额外的统计接口。此前的地球插件请求能发出但后台不计数，因此已弃用。
-- 地图显示在所有页面最底部的右下角（正文栏之外、贴近窗口右边缘），因此访问任何页面都会被统计。
-- 地图图片地址带 `t=n` 参数，不显示访问量文字；地图也不链接到 MapMyVisitors 的公开统计页，访问量只有登录 MapMyVisitors 后台才能看到。
-- 仅在正式部署的网站上加载；本地 `file://` 或 `localhost` 预览不加载，避免记录虚假访问。
-- `templates/base.html` 中的 `<meta name="referrer" content="no-referrer-when-downgrade">` 让浏览器向 MapMyVisitors 发送完整网址（而不只是 `onversion.github.io` 域名），以便与注册的网站地址 `https://onversion.github.io/jiayi_huang/` 匹配，请勿删除。
-- 若以后更换网址或重新生成嵌入代码，在 MapMyVisitors 为新地址获取**图片版**地图代码，把 `map.png?d=` 后面的值填入 `visitor_map`（`<a href>` 链接不用填）。
+- 每个页面最底部右下角显示一个可拖动、自动旋转的地球，橙色圆点标出有访客的国家。地球由 `assets/globe.js` 用 d3 绘制，陆地轮廓来自 `assets/land-110m.json`（world-atlas / Natural Earth）。
+- 计数使用 [GoatCounter](https://www.goatcounter.com)（免费、注重隐私、无 Cookie）。GoatCounter 的 `count.js` 会自动忽略 `localhost` 和 `file://` 预览，本地调试不会产生虚假访问。
+- **只有你能看到具体访问数据**：网站上只发布有访客的国家坐标（`visitors.json`），不包含任何访问次数；具体的访问量、页面、来源、时间等只在 GoatCounter 后台显示，后台需要登录。请保持 GoatCounter 设置里“公开查看统计”（public view）一类的选项为关闭，这也是默认设置。
+- 访客地球的数据每小时由 Actions 更新一次，所以新访客的圆点最多约 1 小时后出现（GitHub 定时任务可能延迟）。若 GoatCounter 暂时无法访问，会沿用网站上现有的圆点，不会清空地球。
+- 首次设置：
+  1. 在 https://www.goatcounter.com 注册，站点代码填一个名字（例如 `jiayi-huang`，即 `https://jiayi-huang.goatcounter.com`），把它填入 `config/profile.yml` 的 `goatcounter`。
+  2. 登录后进入 Settings > API，新建一个 token，只勾选 **Read statistics**。
+  3. 在 GitHub 仓库 Settings > Secrets and variables > Actions 新建 Secret `GOATCOUNTER_API_KEY`，值为该 token。
+- 此前使用的 MapMyVisitors 地球插件请求能发出但后台不计数，图片版地图又不是地球样式，因此都已弃用。
 
 ## 部署
 
 ### 当前部署（已完成）
 
-- 仓库 [Onversion/jiayi_huang](https://github.com/Onversion/jiayi_huang)，分支 `main`；Pages 的 Source 为 **GitHub Actions**；仓库 Secret 中已配置 `OPENALEX_API_KEY`。
-- 工作流 `.github/workflows/deploy.yml`（Update and publish radar）每周一 06:17 UTC（可能延迟）或手动触发（Actions > Run workflow）时：`update.py` 抓取 OpenAlex → 有新数据时由 `radar-bot` 提交 `data/updates.json` → `build.py` 构建 → 发布到 Pages。普通推送到 `main` 只用现有数据重新构建并发布，不抓取新数据；想立即更新可手动触发。
+- 仓库 [Onversion/jiayi_huang](https://github.com/Onversion/jiayi_huang)，分支 `main`；Pages 的 Source 为 **GitHub Actions**；仓库 Secret 中已配置 `OPENALEX_API_KEY` 和 `GOATCOUNTER_API_KEY`。
+- 工作流 `.github/workflows/deploy.yml`（Update and publish radar）：
+  - 每周一 06:17 UTC 或手动触发（Actions > Run workflow）：`update.py` 抓取 OpenAlex → 有新数据时由 `radar-bot` 提交 `data/updates.json` → `visitors.py` 更新访客地球 → `build.py` 构建 → 发布到 Pages。
+  - 每小时第 41 分钟：只运行 `visitors.py` 更新访客地球并重新发布，不抓取 OpenAlex，也不提交任何文件。
+  - 推送到 `main`：同样只更新访客地球并重新发布。
+  - GitHub 的定时任务可能延迟；公开仓库连续 60 天没有提交时，GitHub 会自动停用定时任务，需在 Actions 页面重新启用。
 - 运行记录在仓库的 Actions 页面查看；某次失败时旧网站保持不变，修复后可点 **Re-run all jobs** 重跑。
 
 ### 日常修改与发布
@@ -139,9 +147,9 @@ git push            # 推送后自动部署，约 1–3 分钟生效
 
 1. 新建 GitHub 仓库，上传项目根目录的所有文件（包含 `.github` 隐藏目录），默认分支 `main`。
 2. Settings > Pages > Source 选择 **GitHub Actions**。
-3. Settings > Secrets and variables > Actions 添加 `OPENALEX_API_KEY`（在 https://openalex.org/settings/api 免费取得）。
+3. Settings > Secrets and variables > Actions 添加 `OPENALEX_API_KEY`（在 https://openalex.org/settings/api 免费取得）和 `GOATCOUNTER_API_KEY`（见“访客地球”）。
 4. Actions > Update and publish radar > Run workflow。成功后在部署步骤输出中查看网址。
-5. 网址变化后，需在 MapMyVisitors 为新地址重新获取访客地图代码（见上文）。
+5. 网址变化后，更新 `config/profile.yml` 的 `site_url`。
 
 仓库需允许 Actions 写入数据（工作流已声明 `contents: write`；若提交数据一步报权限错误，在 Settings > Actions > General 将 Workflow permissions 设为 Read and write）。公开 Pages 网站人人可见。网址固定带有 `onversion.github.io`，如需只显示个人名称，需要购买并绑定自定义域名。
 
@@ -157,15 +165,17 @@ git push            # 推送后自动部署，约 1–3 分钟生效
 ## 项目结构
 
 ```
-config/      profile.yml（姓名、访客地图 ID）、scholars.yml（关注学者）、books.yml（Essential Readings）、
+config/      profile.yml（姓名、网站地址、GoatCounter）、scholars.yml（关注学者）、books.yml（Essential Readings）、
              topic_filter.yml（Research 主题过滤）
-templates/   base.html（导航栏与访客地图）、home.html（Home）、scholars.html（卡片墙）、
+templates/   base.html（导航栏与访客地球）、home.html（Home）、scholars.html（卡片墙）、
              detail.html（学者详情）、feed.html（Research 与 Essential Readings）、items.html（论文/新闻条目）
-assets/      style.css、search.js、home/home.css、home/images/（Home 图片）、scholars/（学者头像）、books/（读物封面）
-data/        updates.json（自动更新的论文与新闻）
+assets/      style.css、search.js、globe.js 与 land-110m.json（访客地球）、home/home.css、home/images/（Home 图片）、scholars/（学者头像）、books/（读物封面）
+data/        updates.json（自动更新的论文与新闻）、country_centroids.json（各国坐标）、
+             visitors.json（visitors.py 生成，不提交）
 build.py     生成静态网站到 site/
 update.py    从 OpenAlex / RSS 拉取更新（每周一由 GitHub Actions 自动运行）
-.github/     workflows/deploy.yml（每日更新 + 构建 + 发布到 GitHub Pages）
+visitors.py  从 GoatCounter 取访客国家，生成访客地球的坐标点（每小时运行）
+.github/     workflows/deploy.yml（每周一更新论文、每小时更新访客地球，构建并发布到 GitHub Pages）
 site/        build.py 的输出，每次构建都会删除重建，已在 .gitignore 中，不要手动修改
 ```
 

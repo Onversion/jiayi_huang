@@ -2,3 +2,4 @@ __pycache__/
 .env
 site/
 .idea/
+data/visitors.json

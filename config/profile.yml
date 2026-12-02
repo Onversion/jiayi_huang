@@ -1,6 +1,10 @@
 # Shown in the browser tab title.
 name: Jiayi Huang
-# MapMyVisitors visitor map (image version): the d= value in its embed code's
-# <img src="...map.png?d=...">. Leave empty to hide the map.
-# The visit count is hidden and the map does not link to the public stats page.
-visitor_map: oBC8rXDy3uoIjJfpowahJAZOUj73ZBfBMpoDIs2zHww
+# Public URL of the deployed site (used to reuse the live globe points if
+# GoatCounter can't be reached during a build).
+site_url: https://onversion.github.io/jiayi_huang/
+# GoatCounter site code: the "xxx" in https://xxx.goatcounter.com.
+# Leave empty to hide the visitor globe and stop counting.
+goatcounter: jiayi-huang
+# Count visitor countries from this date (YYYY-MM-DD).
+goatcounter_since: 2026-12-01

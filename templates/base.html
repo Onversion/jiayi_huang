@@ -3,9 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- Send the full page URL (not just the domain) to MapMyVisitors so visits
-     match the site address the globe was registered for. -->
-<meta name="referrer" content="no-referrer-when-downgrade">
 <title>{% block title %}{{profile.name}}{% endblock %}</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400;1,700&display=swap">
 <link rel="stylesheet" href="{{base}}assets/style.css">
@@ -25,24 +22,15 @@
 <main>
 {% block content %}{% endblock %}
 </main>
-{% if profile.visitor_map %}
-<div class="visitor-map" id="visitor-map"></div>
-<script>
-// Shown at the bottom-right of every page, outside the content column.
-// Load the MapMyVisitors map image only on the deployed site, so local
-// previews (file:// or localhost) don't record fake visits. Loading the
-// image itself is what counts the visit. t=n hides the visit count in the
-// image, and there is no link to the public stats page, so only the owner
-// (logged in to MapMyVisitors) can see the numbers.
-(function(){
-  var h=location.hostname;
-  if(!/^https?:$/.test(location.protocol)||h==='localhost'||h==='127.0.0.1'||h==='')return;
-  var img=document.createElement('img');
-  img.src='https://mapmyvisitors.com/map.png?d={{profile.visitor_map}}&cl=ffffff&t=n';
-  img.alt='Visitor map';
-  document.getElementById('visitor-map').appendChild(img);
-})();
-</script>
+{% if profile.goatcounter %}
+<!-- Visitor globe, bottom-right of every page. Visits are counted by
+     GoatCounter (count.js ignores localhost and file:// previews); the globe
+     shows only which countries visitors came from, never how many. -->
+<div class="visitor-globe"><canvas id="visitor-globe" data-base="{{base}}" role="img" aria-label="Globe showing where visitors come from"></canvas></div>
+<script data-goatcounter="https://{{profile.goatcounter}}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
+<script src="{{base}}assets/globe.js"></script>
 {% endif %}
 <script src="{{base}}assets/search.js"></script>
 </body>

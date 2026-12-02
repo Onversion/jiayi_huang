@@ -25,6 +25,9 @@ lookup={s['id']:s for s in scholars}
 env=Environment(loader=FileSystemLoader(ROOT/'templates'),autoescape=select_autoescape(['html']))
 if OUT.exists(): shutil.rmtree(OUT)
 OUT.mkdir(); shutil.copytree(ROOT/'assets',OUT/'assets')
+# Visitor globe points (country coordinates only, no counts) from visitors.py.
+vis=ROOT/'data/visitors.json'
+(OUT/'visitors.json').write_text(vis.read_text(encoding='utf-8') if vis.exists() else '{"points":[]}',encoding='utf-8')
 def render(path,template,**kw):
     dest=OUT/path; dest.parent.mkdir(parents=True,exist_ok=True)
     dest.write_text(env.get_template(template).render(profile=profile,scholars=scholars,lookup=lookup,**kw),encoding='utf-8')

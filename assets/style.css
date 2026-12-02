@@ -60,9 +60,10 @@ details p{text-align:justify}
 .masthead__menu a:hover{color:#494e52;text-decoration:none}
 .masthead__menu a.active{color:#494e52;border-bottom-color:#9ba1a6}
 
-/* Visitor map (MapMyVisitors), shown on every page */
-.visitor-map{width:200px;max-width:calc(100% - 32px);margin:0 16px 16px auto}
-.visitor-map img{display:block;width:100%;height:auto}
+/* Visitor globe (GoatCounter data, drawn by assets/globe.js), every page */
+.visitor-globe{width:180px;max-width:calc(100% - 32px);margin:0 16px 16px auto}
+.visitor-globe canvas{display:block;width:100%;aspect-ratio:1;cursor:grab}
+.visitor-globe canvas:active{cursor:grabbing}
 
 @media(max-width:600px){
   .masthead__inner{padding:.3em 16px;gap:1em}
