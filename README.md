@@ -20,13 +20,13 @@ python build.py
 python -m http.server 8000 --directory site
 ```
 
-打开 http://localhost:8000。本地预览时不会加载访客地球（见下文），这是正常的。Research 列表需要先运行更新（见“部署”）才会有内容。
+打开 http://localhost:8000。本地预览时不会加载访客地图（见下文），这是正常的。Research 列表需要先运行更新（见“部署”）才会有内容。
 
 ## 如何修改内容
 
 | 想改什么 | 改哪里 |
 | --- | --- |
-| 浏览器标签显示的姓名、访客地球 ID | `config/profile.yml` |
+| 浏览器标签显示的姓名、访客地图 ID | `config/profile.yml` |
 | Home 页内容（介绍、News、Research、论文） | `templates/home.html` |
 | 关注的学者 | `config/scholars.yml` |
 | 学者头像 | `assets/scholars/` |
@@ -35,7 +35,7 @@ python -m http.server 8000 --directory site
 | Scholars 卡片墙 / 学者详情页 / Research 列表的结构 | `templates/scholars.html`、`templates/detail.html`、`templates/feed.html`、`templates/items.html` |
 | 全站样式（Scholars、Research 与 Home 风格一致） | `assets/style.css` |
 | Home 页样式 | `assets/home/home.css` |
-| 导航栏、访客地球等公共结构 | `templates/base.html` |
+| 导航栏、访客地图等公共结构 | `templates/base.html` |
 | Home 页图片（头像、论文配图） | `assets/home/images/` |
 
 所有配置文件请以 UTF-8 编码保存。修改后重新运行 `python build.py`。
@@ -43,7 +43,7 @@ python -m http.server 8000 --directory site
 ### `config/profile.yml`
 
 - `name`：显示在浏览器标签标题中。
-- `visitor_globe`：MapMyVisitors 插件 ID（嵌入代码中 `d=` 后面的值），留空则不显示访客地球。
+- `visitor_map`：MapMyVisitors 访客地图 ID（图片版嵌入代码中 `map.png?d=` 后面的值），留空则不显示访客地图；`visitor_map_link`：嵌入代码中 `<a href="...">` 的统计页链接。
 
 ### `config/scholars.yml`
 
@@ -108,11 +108,13 @@ Essential Readings 按文件中的顺序以单栏显示在 Research 页顶部。
 
 以 2026-12 的真实 OpenAlex 数据测试：18 位学者共 781 条记录，主题过滤后保留约一半；按 `per_scholar: 1` 后 Research 列表显示 16 条（Sangwoo Park 未配置 OpenAlex；Simeone 与 Farzaneh 的最新论文为合著，合并为一条）。被排除的主要是纯工程、系统、视觉等方向的论文，以及同名作者混入的无关论文。
 
-## 访客地球（MapMyVisitors）
+## 访客地图（MapMyVisitors）
 
-- 地球显示在所有页面正文的右下方，因此访问任何页面都会被统计。
-- 仅在正式部署的网站上加载；本地 `file://` 或 `localhost` 预览不加载，避免报错和记录虚假访问。
-- 当前插件 ID（`PvWOi1RrlwMh_YpFD4PF6gMxmUXALFLTnTeZ9ORfQWY`）是为本站地址 `https://onversion.github.io/jiayi_huang/` 注册的。若以后更换网址，需在 MapMyVisitors 为新地址重新注册，并把新 ID 填入 `visitor_globe`（只填嵌入代码中 `d=` 后面的值）。
+- 使用 MapMyVisitors 的**图片版平面地图**（不用 JavaScript 版或地球版）：浏览器加载 `map.png` 这一张图片时即完成计数，不依赖额外的统计接口。此前的地球插件请求能发出但后台不计数，因此已弃用。
+- 地图显示在所有页面正文的右下方，因此访问任何页面都会被统计；点击地图打开 MapMyVisitors 统计页。
+- 仅在正式部署的网站上加载；本地 `file://` 或 `localhost` 预览不加载，避免记录虚假访问。
+- `templates/base.html` 中的 `<meta name="referrer" content="no-referrer-when-downgrade">` 让浏览器向 MapMyVisitors 发送完整网址（而不只是 `onversion.github.io` 域名），以便与注册的网站地址 `https://onversion.github.io/jiayi_huang/` 匹配，请勿删除。
+- 若以后更换网址或重新生成嵌入代码，在 MapMyVisitors 为新地址获取**图片版**地图代码，把 `map.png?d=` 后面的值填入 `visitor_map`，把 `<a href>` 链接填入 `visitor_map_link`。
 
 ## 部署
 
@@ -138,7 +140,7 @@ git push            # 推送后自动部署，约 1–3 分钟生效
 2. Settings > Pages > Source 选择 **GitHub Actions**。
 3. Settings > Secrets and variables > Actions 添加 `OPENALEX_API_KEY`（在 https://openalex.org/settings/api 免费取得）。
 4. Actions > Update and publish radar > Run workflow。成功后在部署步骤输出中查看网址。
-5. 网址变化后，需在 MapMyVisitors 为新地址重新注册地球插件（见上文）。
+5. 网址变化后，需在 MapMyVisitors 为新地址重新获取访客地图代码（见上文）。
 
 仓库需允许 Actions 写入数据（工作流已声明 `contents: write`；若提交数据一步报权限错误，在 Settings > Actions > General 将 Workflow permissions 设为 Read and write）。公开 Pages 网站人人可见。网址固定带有 `onversion.github.io`，如需只显示个人名称，需要购买并绑定自定义域名。
 
@@ -154,9 +156,9 @@ git push            # 推送后自动部署，约 1–3 分钟生效
 ## 项目结构
 
 ```
-config/      profile.yml（姓名、访客地球 ID）、scholars.yml（关注学者）、books.yml（Essential Readings）、
+config/      profile.yml（姓名、访客地图 ID）、scholars.yml（关注学者）、books.yml（Essential Readings）、
              topic_filter.yml（Research 主题过滤）
-templates/   base.html（导航栏与访客地球）、home.html（Home）、scholars.html（卡片墙）、
+templates/   base.html（导航栏与访客地图）、home.html（Home）、scholars.html（卡片墙）、
              detail.html（学者详情）、feed.html（Research 与 Essential Readings）、items.html（论文/新闻条目）
 assets/      style.css、search.js、home/home.css、home/images/（Home 图片）、scholars/（学者头像）、books/（读物封面）
 data/        updates.json（自动更新的论文与新闻）

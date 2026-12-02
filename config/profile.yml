@@ -1,4 +1,8 @@
 # Shown in the browser tab title.
 name: Jiayi Huang
-# MapMyVisitors globe widget id (the d= value of its embed code). Leave empty to hide.
-visitor_globe: PvWOi1RrlwMh_YpFD4PF6gMxmUXALFLTnTeZ9ORfQWY
+# MapMyVisitors visitor map (image version). From its embed code:
+#   visitor_map:      the d= value in the <img src="...map.png?d=...">
+#   visitor_map_link: the <a href="..."> stats page
+# Leave visitor_map empty to hide the map.
+visitor_map: oBC8rXDy3uoIjJfpowahJAZOUj73ZBfBMpoDIs2zHww
+visitor_map_link: https://mapmyvisitors.com/web/1c9so
