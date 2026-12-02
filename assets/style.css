@@ -62,6 +62,10 @@ details p{text-align:justify}
 
 /* Visitor globe (GoatCounter data, drawn by assets/globe.js), every page */
 .visitor-globe{width:180px;max-width:calc(100% - 32px);margin:0 16px 16px auto}
+/* Scholars and Research: align the globe with the right edge of the text
+   column (same box as main) instead of the window edge. */
+.globe-row--content{max-width:1100px;margin:0 auto;padding:0 16px}
+.globe-row--content .visitor-globe{max-width:100%;margin-right:0}
 .visitor-globe canvas{display:block;width:100%;aspect-ratio:1;cursor:grab}
 .visitor-globe canvas:active{cursor:grabbing}
 
