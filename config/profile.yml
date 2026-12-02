@@ -12,3 +12,7 @@ goatcounter_since: 2026-12-01
 # countries to the globe. Leave empty to use only the visitors.json built by
 # GitHub Actions (updated daily).
 visitor_api: https://visitor-globe.huangjy1111.workers.dev/
+# MapMyVisitors backup counter: the d= value of its image map embed code
+# (map.png?d=...). Counted in the background, never shown on the page.
+# Leave empty to turn it off.
+mapmyvisitors: oBC8rXDy3uoIjJfpowahJAZOUj73ZBfBMpoDIs2zHww

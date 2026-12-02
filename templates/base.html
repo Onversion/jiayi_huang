@@ -36,6 +36,22 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
 <script src="{{base}}assets/globe.js"></script>
 {% endif %}
+{% if profile.mapmyvisitors %}
+<script>
+// Backup counter: MapMyVisitors counts a visit when its map image loads. The
+// image is requested but never added to the page, so visitors don't see it;
+// the stats are only in the MapMyVisitors dashboard. Skipped on local
+// previews. The full page URL is sent (for this image only) so the visit
+// matches the site address registered with MapMyVisitors.
+(function(){
+  var h=location.hostname;
+  if(!/^https?:$/.test(location.protocol)||h==='localhost'||h==='127.0.0.1'||h==='')return;
+  var img=new Image();
+  img.referrerPolicy='no-referrer-when-downgrade';
+  img.src='https://mapmyvisitors.com/map.png?d={{profile.mapmyvisitors}}&cl=ffffff&t=n';
+})();
+</script>
+{% endif %}
 <script src="{{base}}assets/search.js"></script>
 </body>
 </html>

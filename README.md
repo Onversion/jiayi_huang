@@ -132,7 +132,8 @@ Essential Readings 按文件中的顺序以单栏显示在 Research 页顶部。
      - `GOATCOUNTER_API_KEY`（**Secret**）：与 GitHub Secret 相同的 token
   4. 在浏览器打开 Worker 地址（形如 `https://visitor-globe.<你的子域>.workers.dev`），应看到 `{"countries":[...]}`；把这个地址填入 `config/profile.yml` 的 `visitor_api`，推送即可。
   5. 以后修改了 `worker/worker.js`，需要在 Cloudflare 编辑器中重新粘贴并 Deploy（仓库里的文件不会自动同步到 Cloudflare）。
-- 此前使用的 MapMyVisitors 地球插件请求能发出但后台不计数，图片版地图又不是地球样式，因此都已弃用。
+- **MapMyVisitors 备用统计**：每个页面还会在后台加载一次 MapMyVisitors 图片版地图（`config/profile.yml` 的 `mapmyvisitors`，即嵌入代码中 `map.png?d=` 后面的值），用于计数，但不放进页面，访客看不到；登录 MapMyVisitors 后台即可查看这份统计。该图片单独设置为发送完整网址（`referrerPolicy`），以便与注册的网站地址 `https://onversion.github.io/jiayi_huang/` 匹配。留空则关闭。
+- MapMyVisitors 的地球插件请求能发出但后台不计数，因此不使用。
 
 ## 部署
 
