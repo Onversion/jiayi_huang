@@ -65,8 +65,8 @@
     ctx.strokeStyle = 'rgba(255,255,255,0.22)'; ctx.lineWidth = 0.5; ctx.stroke();
     if (land) {
       ctx.beginPath(); path(land);
-      ctx.fillStyle = '#ffffff'; ctx.fill();
-      ctx.strokeStyle = 'rgba(0,120,175,0.55)'; ctx.lineWidth = 0.5; ctx.stroke();
+      ctx.fillStyle = '#b4ff8c'; ctx.fill();   // fluorescent light green
+      ctx.strokeStyle = 'rgba(40,150,70,0.6)'; ctx.lineWidth = 0.5; ctx.stroke();
     }
     // Shade toward the edge so it reads as a ball, then the glossy highlight.
     ctx.fillStyle = limbFill; ctx.fillRect(0, 0, size, size);
