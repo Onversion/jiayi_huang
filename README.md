@@ -113,7 +113,7 @@ Essential Readings 按文件中的顺序以单栏显示在 Research 页顶部。
 ## 访客地球（GoatCounter + Cloudflare Worker）
 
 - 每个页面最底部右下角显示一个可拖动、自动旋转的地球，橙色圆点标出有访客的国家。地球由 `assets/globe.js` 用 d3 绘制，陆地轮廓来自 `assets/land-110m.json`（world-atlas / Natural Earth），各国坐标来自 `assets/country_centroids.json`（world-countries）。
-- 计数使用 [GoatCounter](https://www.goatcounter.com)（免费、注重隐私、无 Cookie）。GoatCounter 的 `count.js` 会自动忽略 `localhost` 和 `file://` 预览，本地调试不会产生虚假访问。
+- 计数使用 [GoatCounter](https://www.goatcounter.com)（免费、注重隐私、无 Cookie）。GoatCounter 的计数脚本放在本站 `assets/goatcounter-count.js`（官方 `https://gc.zgo.at/count.js` 的副本，ISC 许可）：官方地址会被 Edge 跟踪防护和广告拦截插件拦截，自己托管则不会。它会自动忽略 `localhost` 和 `file://` 预览，本地调试不会产生虚假访问。
 - **实时数据**：地球从 Cloudflare Worker（`worker/worker.js`，地址填在 `config/profile.yml` 的 `visitor_api`）读取有访客的国家，页面打开期间每分钟刷新一次；Worker 对 GoatCounter 的结果缓存 60 秒，所以新访客的圆点约 1–2 分钟内出现。
 - **备用数据**：Worker 不可用时，地球改用 Actions 每天生成的 `visitors.json`（`visitors.py`）；GoatCounter 暂时无法访问时，沿用网站上现有的圆点，不会清空地球。
 - **只有你能看到具体访问数据**：Worker 和 `visitors.json` 都只公开有访客的国家（代码或坐标），不包含任何访问次数；GoatCounter token 只保存在 Worker 和 GitHub Secret 中，不会进入网页。具体的访问量、页面、来源、时间等只在 GoatCounter 后台显示，后台需要登录。请保持 GoatCounter 设置里“公开查看统计”（public view）一类的选项为关闭，这也是默认设置。
