@@ -36,11 +36,11 @@
   var shadowFill = radial(0, 0, 0, 0, 0, R * 0.8,   // drawn squashed, see draw()
     [[0, 'rgba(10,30,60,0.30)'], [1, 'rgba(10,30,60,0)']]);
   var haloFill = radial(CX, CY, R * 0.96, CX, CY, R * 1.12,
-    [[0, 'rgba(110,180,255,0.45)'], [1, 'rgba(110,180,255,0)']]);
+    [[0, 'rgba(60,220,255,0.55)'], [1, 'rgba(60,220,255,0)']]);
   var oceanFill = radial(CX - R * 0.35, CY - R * 0.4, R * 0.1, CX, CY, R,
-    [[0, '#4aa3e8'], [0.55, '#1f6fbf'], [1, '#0c356f']]);
+    [[0, '#a8f4ff'], [0.5, '#3fd4f5'], [1, '#0a8fc9']]);
   var limbFill = radial(CX - R * 0.3, CY - R * 0.35, R * 0.5, CX, CY, R * 1.02,
-    [[0, 'rgba(0,15,45,0)'], [0.75, 'rgba(0,15,45,0.18)'], [1, 'rgba(0,15,45,0.55)']]);
+    [[0, 'rgba(0,60,110,0)'], [0.75, 'rgba(0,60,110,0.12)'], [1, 'rgba(0,60,110,0.40)']]);
   var glossFill = radial(CX - R * 0.38, CY - R * 0.48, 0, CX - R * 0.38, CY - R * 0.48, R * 0.75,
     [[0, 'rgba(255,255,255,0.55)'], [0.35, 'rgba(255,255,255,0.15)'], [1, 'rgba(255,255,255,0)']]);
 
@@ -62,11 +62,11 @@
     sphere(); ctx.fillStyle = oceanFill; ctx.fill();
     ctx.save(); sphere(); ctx.clip();
     ctx.beginPath(); path(graticule);
-    ctx.strokeStyle = 'rgba(255,255,255,0.10)'; ctx.lineWidth = 0.5; ctx.stroke();
+    ctx.strokeStyle = 'rgba(255,255,255,0.22)'; ctx.lineWidth = 0.5; ctx.stroke();
     if (land) {
       ctx.beginPath(); path(land);
-      ctx.fillStyle = '#eef5fc'; ctx.fill();
-      ctx.strokeStyle = 'rgba(120,170,220,0.6)'; ctx.lineWidth = 0.4; ctx.stroke();
+      ctx.fillStyle = '#ffffff'; ctx.fill();
+      ctx.strokeStyle = 'rgba(0,120,175,0.55)'; ctx.lineWidth = 0.5; ctx.stroke();
     }
     // Shade toward the edge so it reads as a ball, then the glossy highlight.
     ctx.fillStyle = limbFill; ctx.fillRect(0, 0, size, size);
@@ -96,7 +96,7 @@
     });
 
     // Thin bright rim.
-    sphere(); ctx.strokeStyle = 'rgba(180,220,255,0.55)'; ctx.lineWidth = 0.8; ctx.stroke();
+    sphere(); ctx.strokeStyle = 'rgba(150,240,255,0.8)'; ctx.lineWidth = 0.8; ctx.stroke();
   }
 
   // Auto-rotate; pause while dragging, off-screen or in a hidden tab.
