@@ -11,4 +11,4 @@ goatcounter_since: 2026-12-01
 # URL of the Cloudflare Worker (worker/worker.js) that serves live visitor
 # countries to the globe. Leave empty to use only the visitors.json built by
 # GitHub Actions (updated daily).
-visitor_api:
+visitor_api: https://visitor-globe.huangjy1111.workers.dev/
