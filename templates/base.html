@@ -24,9 +24,11 @@
 </header>
 <main>
 {% block content %}{% endblock %}
+</main>
 {% if profile.visitor_map %}
 <div class="visitor-map" id="visitor-map"></div>
 <script>
+// Shown at the bottom-right of every page, outside the content column.
 // Load the MapMyVisitors map image only on the deployed site, so local
 // previews (file:// or localhost) don't record fake visits. Loading the
 // image itself is what counts the visit.
@@ -44,7 +46,6 @@
 })();
 </script>
 {% endif %}
-</main>
 <script src="{{base}}assets/search.js"></script>
 </body>
 </html>

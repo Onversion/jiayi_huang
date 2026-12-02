@@ -61,7 +61,7 @@ details p{text-align:justify}
 .masthead__menu a.active{color:#494e52;border-bottom-color:#9ba1a6}
 
 /* Visitor map (MapMyVisitors), shown on every page */
-.visitor-map{max-width:240px;margin:30px 0 0 auto}
+.visitor-map{width:200px;max-width:calc(100% - 32px);margin:0 16px 16px auto}
 .visitor-map img{display:block;width:100%;height:auto}
 
 @media(max-width:600px){

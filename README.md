@@ -111,7 +111,7 @@ Essential Readings 按文件中的顺序以单栏显示在 Research 页顶部。
 ## 访客地图（MapMyVisitors）
 
 - 使用 MapMyVisitors 的**图片版平面地图**（不用 JavaScript 版或地球版）：浏览器加载 `map.png` 这一张图片时即完成计数，不依赖额外的统计接口。此前的地球插件请求能发出但后台不计数，因此已弃用。
-- 地图显示在所有页面正文的右下方，因此访问任何页面都会被统计；点击地图打开 MapMyVisitors 统计页。
+- 地图显示在所有页面最底部的右下角（正文栏之外、贴近窗口右边缘），因此访问任何页面都会被统计；点击地图打开 MapMyVisitors 统计页。
 - 仅在正式部署的网站上加载；本地 `file://` 或 `localhost` 预览不加载，避免记录虚假访问。
 - `templates/base.html` 中的 `<meta name="referrer" content="no-referrer-when-downgrade">` 让浏览器向 MapMyVisitors 发送完整网址（而不只是 `onversion.github.io` 域名），以便与注册的网站地址 `https://onversion.github.io/jiayi_huang/` 匹配，请勿删除。
 - 若以后更换网址或重新生成嵌入代码，在 MapMyVisitors 为新地址获取**图片版**地图代码，把 `map.png?d=` 后面的值填入 `visitor_map`，把 `<a href>` 链接填入 `visitor_map_link`。
