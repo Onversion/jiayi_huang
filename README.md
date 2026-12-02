@@ -10,7 +10,7 @@
   - 姓名下方显示机构和 2–3 个**研究方向**标签（取自 Google Scholar 关键词）
   - 点击 **"Recent research →"** → Google Scholar 主页
   - 点击**头像** → 站内学者详情页（显示该学者在 Research 中的论文）
-- **Research**：顶部是单栏的 **Essential Readings** 固定栏（领域基础读物，书和论文都可以，每条配封面/首页图和简介，不受搜索影响）；下方是所关注学者的最新论文与新闻（OpenAlex + RSS 每天自动更新），**每位关注学者只显示其最新一篇与 Statistical Inference 相关的论文**（见 `config/topic_filter.yml` 的 `per_scholar`），同一篇论文有多位关注学者合著时只显示一次并列出全部作者，支持搜索和按类型筛选。
+- **Research**：顶部是单栏的 **Essential Readings** 固定栏（领域基础读物，书和论文都可以，每条配封面/首页图和简介，不受搜索影响）；下方是所关注学者的最新论文与新闻（OpenAlex + RSS 每周一自动更新），**每位关注学者只显示其最新一篇与 Statistical Inference 相关的论文**（见 `config/topic_filter.yml` 的 `per_scholar`），同一篇论文有多位关注学者合著时只显示一次并列出全部作者，支持搜索和按类型筛选。
 
 ## 本地预览
 
@@ -119,13 +119,13 @@ Essential Readings 按文件中的顺序以单栏显示在 Research 页顶部。
 ### 当前部署（已完成）
 
 - 仓库 [Onversion/jiayi_huang](https://github.com/Onversion/jiayi_huang)，分支 `main`；Pages 的 Source 为 **GitHub Actions**；仓库 Secret 中已配置 `OPENALEX_API_KEY`。
-- 工作流 `.github/workflows/deploy.yml`（Update and publish radar）在每次推送到 `main`、每天 06:17 UTC（可能延迟）以及手动触发时运行：`update.py` 抓取 OpenAlex → 有新数据时由 `radar-bot` 提交 `data/updates.json` → `build.py` 构建 → 发布到 Pages。
+- 工作流 `.github/workflows/deploy.yml`（Update and publish radar）每周一 06:17 UTC（可能延迟）或手动触发（Actions > Run workflow）时：`update.py` 抓取 OpenAlex → 有新数据时由 `radar-bot` 提交 `data/updates.json` → `build.py` 构建 → 发布到 Pages。普通推送到 `main` 只用现有数据重新构建并发布，不抓取新数据；想立即更新可手动触发。
 - 运行记录在仓库的 Actions 页面查看；某次失败时旧网站保持不变，修复后可点 **Re-run all jobs** 重跑。
 
 ### 日常修改与发布
 
 ```bash
-git pull            # 先拉取：radar-bot 每天会向仓库提交新数据，不拉取会导致 push 被拒绝
+git pull            # 先拉取：radar-bot 每周一会向仓库提交新数据，不拉取会导致 push 被拒绝
 # 修改文件，本地 python build.py 预览
 git add -A
 git commit -m "说明本次修改"
@@ -161,7 +161,7 @@ templates/   base.html（导航栏与访客地球）、home.html（Home）、sch
 assets/      style.css、search.js、home/home.css、home/images/（Home 图片）、scholars/（学者头像）、books/（读物封面）
 data/        updates.json（自动更新的论文与新闻）
 build.py     生成静态网站到 site/
-update.py    从 OpenAlex / RSS 拉取更新（每天由 GitHub Actions 自动运行）
+update.py    从 OpenAlex / RSS 拉取更新（每周一由 GitHub Actions 自动运行）
 .github/     workflows/deploy.yml（每日更新 + 构建 + 发布到 GitHub Pages）
 site/        build.py 的输出，每次构建都会删除重建，已在 .gitignore 中，不要手动修改
 ```

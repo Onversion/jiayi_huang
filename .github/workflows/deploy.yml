@@ -2,7 +2,7 @@ name: Update and publish radar
 on:
   workflow_dispatch:
   schedule:
-    - cron: '17 6 * * *'
+    - cron: '17 6 * * 1'   # every Monday 06:17 UTC
   push:
     branches: [main]
 permissions:
@@ -21,10 +21,14 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install -r requirements.txt
-      - run: python update.py
+      # Fetch OpenAlex/RSS only on the weekly schedule or a manual run;
+      # ordinary pushes just rebuild the site from the existing data.
+      - if: github.event_name != 'push'
+        run: python update.py
         env:
           OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
-      - run: |
+      - if: github.event_name != 'push'
+        run: |
           git config user.name 'radar-bot'
           git config user.email 'radar-bot@users.noreply.github.com'
           git add data/updates.json
