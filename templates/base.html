@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Send the full page URL (not just the domain) to MapMyVisitors so visits
+     match the site address the globe was registered for. -->
+<meta name="referrer" content="no-referrer-when-downgrade">
 <title>{% block title %}{{profile.name}}{% endblock %}</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400;1,700&display=swap">
 <link rel="stylesheet" href="{{base}}assets/style.css">
