@@ -12,6 +12,9 @@ goatcounter_since: 2026-12-01
 # countries to the globe. Leave empty to use only the visitors.json built by
 # GitHub Actions (updated daily).
 visitor_api: https://visitor-globe.huangjy1111.workers.dev/
+# Where clicking the globe goes. Use a login page, not a public stats page, so
+# only you can see the numbers. Empty = the GoatCounter dashboard.
+globe_link: https://mapmyvisitors.com/
 # MapMyVisitors backup counter: the d= value of its image map embed code
 # (map.png?d=...). Counted in the background, never shown on the page.
 # Leave empty to turn it off.

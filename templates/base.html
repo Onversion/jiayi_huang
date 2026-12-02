@@ -28,9 +28,10 @@
      self-hosted because gc.zgo.at is blocked by Edge tracking prevention and
      ad blockers); the globe
      shows only which countries visitors came from, never how many. Clicking
-     it opens the GoatCounter dashboard, which requires the owner's login;
+     it opens profile.globe_link (default: the GoatCounter dashboard); either
+     way a login page, so only the owner sees stats;
      d3-drag suppresses the click after a drag, so dragging doesn't open it. -->
-<div class="globe-row{{' globe-row--content' if page!='home' else ''}}"><div class="visitor-globe"><a href="https://{{profile.goatcounter}}.goatcounter.com/" target="_blank" rel="noopener" draggable="false" title="Visitor statistics (login required)"><canvas id="visitor-globe" data-base="{{base}}" data-api="{{profile.visitor_api or ''}}" role="img" aria-label="Globe showing where visitors come from"></canvas></a></div></div>
+<div class="globe-row{{' globe-row--content' if page!='home' else ''}}"><div class="visitor-globe"><a href="{{profile.globe_link or 'https://' ~ profile.goatcounter ~ '.goatcounter.com/'}}" target="_blank" rel="noopener" draggable="false" title="Visitor statistics (login required)"><canvas id="visitor-globe" data-base="{{base}}" data-api="{{profile.visitor_api or ''}}" role="img" aria-label="Globe showing where visitors come from"></canvas></a></div></div>
 <script data-goatcounter="https://{{profile.goatcounter}}.goatcounter.com/count" async src="{{base}}assets/goatcounter-count.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
