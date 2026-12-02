@@ -16,41 +16,95 @@
   var ctx = canvas.getContext('2d');
   ctx.scale(dpr, dpr);
 
-  var projection = d3.geoOrthographic().fitExtent([[2, 2], [size - 2, size - 2]], {type: 'Sphere'}).clipAngle(90);
+  // Layout inside the square canvas: globe slightly above centre, room
+  // around it for the halo and a soft shadow underneath.
+  var R = size * 0.40, CX = size / 2, CY = size * 0.45;
+  var projection = d3.geoOrthographic().scale(R).translate([CX, CY]).clipAngle(90);
   var path = d3.geoPath(projection, ctx);
   var graticule = d3.geoGraticule10();
   var land = null, points = [], centroids = {};
   var rotation = [-100, -20];   // start over East Asia, tilted slightly
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var now = 0;   // animation clock (ms), drives the point pulse
+
+  function radial(x0, y0, r0, x1, y1, r1, stops) {
+    var g = ctx.createRadialGradient(x0, y0, r0, x1, y1, r1);
+    stops.forEach(function (s) { g.addColorStop(s[0], s[1]); });
+    return g;
+  }
+  // Static paint, built once.
+  var shadowFill = radial(0, 0, 0, 0, 0, R * 0.8,   // drawn squashed, see draw()
+    [[0, 'rgba(10,30,60,0.30)'], [1, 'rgba(10,30,60,0)']]);
+  var haloFill = radial(CX, CY, R * 0.96, CX, CY, R * 1.12,
+    [[0, 'rgba(110,180,255,0.45)'], [1, 'rgba(110,180,255,0)']]);
+  var oceanFill = radial(CX - R * 0.35, CY - R * 0.4, R * 0.1, CX, CY, R,
+    [[0, '#4aa3e8'], [0.55, '#1f6fbf'], [1, '#0c356f']]);
+  var limbFill = radial(CX - R * 0.3, CY - R * 0.35, R * 0.5, CX, CY, R * 1.02,
+    [[0, 'rgba(0,15,45,0)'], [0.75, 'rgba(0,15,45,0.18)'], [1, 'rgba(0,15,45,0.55)']]);
+  var glossFill = radial(CX - R * 0.38, CY - R * 0.48, 0, CX - R * 0.38, CY - R * 0.48, R * 0.75,
+    [[0, 'rgba(255,255,255,0.55)'], [0.35, 'rgba(255,255,255,0.15)'], [1, 'rgba(255,255,255,0)']]);
+
+  function sphere() { ctx.beginPath(); ctx.arc(CX, CY, R, 0, 2 * Math.PI); }
 
   function draw() {
     projection.rotate(rotation);
     ctx.clearRect(0, 0, size, size);
-    ctx.beginPath(); path({type: 'Sphere'});
-    ctx.fillStyle = '#dceaf7'; ctx.fill();
+
+    // Shadow on the "ground" and the atmosphere halo.
+    ctx.save(); ctx.translate(CX, CY + R * 1.13); ctx.scale(1, 0.22);
+    ctx.beginPath(); ctx.arc(0, 0, R * 0.8, 0, 2 * Math.PI);
+    ctx.fillStyle = shadowFill; ctx.fill();
+    ctx.restore();
+    ctx.beginPath(); ctx.arc(CX, CY, R * 1.12, 0, 2 * Math.PI);
+    ctx.fillStyle = haloFill; ctx.fill();
+
+    // Ocean, grid, land.
+    sphere(); ctx.fillStyle = oceanFill; ctx.fill();
+    ctx.save(); sphere(); ctx.clip();
     ctx.beginPath(); path(graticule);
-    ctx.strokeStyle = 'rgba(40,90,150,0.12)'; ctx.lineWidth = 0.5; ctx.stroke();
+    ctx.strokeStyle = 'rgba(255,255,255,0.10)'; ctx.lineWidth = 0.5; ctx.stroke();
     if (land) {
       ctx.beginPath(); path(land);
-      ctx.fillStyle = '#7aa6d6'; ctx.fill();
+      ctx.fillStyle = '#eef5fc'; ctx.fill();
+      ctx.strokeStyle = 'rgba(120,170,220,0.6)'; ctx.lineWidth = 0.4; ctx.stroke();
     }
+    // Shade toward the edge so it reads as a ball, then the glossy highlight.
+    ctx.fillStyle = limbFill; ctx.fillRect(0, 0, size, size);
+    ctx.fillStyle = glossFill; ctx.fillRect(0, 0, size, size);
+    ctx.restore();
+
+    // Visitor points: glowing dot plus a slow pulsing ring.
     var center = [-rotation[0], -rotation[1]];
+    var phase = reduceMotion ? 0 : (now % 2400) / 2400;
     points.forEach(function (p) {
-      if (d3.geoDistance(p, center) > Math.PI / 2 - 0.05) return;   // far side
+      var d = d3.geoDistance(p, center);
+      if (d > Math.PI / 2 - 0.05) return;   // far side
       var xy = projection(p);
-      ctx.beginPath(); ctx.arc(xy[0], xy[1], 3.2, 0, 2 * Math.PI);
-      ctx.fillStyle = '#e8590c'; ctx.fill();
-      ctx.lineWidth = 1; ctx.strokeStyle = '#fff'; ctx.stroke();
+      var fade = Math.min(1, (Math.PI / 2 - d) / 0.35);   // dim near the edge
+      if (!reduceMotion) {
+        ctx.beginPath(); ctx.arc(xy[0], xy[1], 3 + phase * 7, 0, 2 * Math.PI);
+        ctx.strokeStyle = 'rgba(255,140,40,' + (0.7 * (1 - phase) * fade) + ')';
+        ctx.lineWidth = 1.2; ctx.stroke();
+      }
+      ctx.save();
+      ctx.shadowColor = 'rgba(255,150,40,' + 0.9 * fade + ')'; ctx.shadowBlur = 6;
+      ctx.beginPath(); ctx.arc(xy[0], xy[1], 3, 0, 2 * Math.PI);
+      ctx.fillStyle = 'rgba(255,122,26,' + fade + ')'; ctx.fill();
+      ctx.restore();
+      ctx.beginPath(); ctx.arc(xy[0], xy[1], 3, 0, 2 * Math.PI);
+      ctx.strokeStyle = 'rgba(255,255,255,' + 0.9 * fade + ')'; ctx.lineWidth = 0.8; ctx.stroke();
     });
-    ctx.beginPath(); path({type: 'Sphere'});
-    ctx.strokeStyle = 'rgba(40,90,150,0.45)'; ctx.lineWidth = 1; ctx.stroke();
+
+    // Thin bright rim.
+    sphere(); ctx.strokeStyle = 'rgba(180,220,255,0.55)'; ctx.lineWidth = 0.8; ctx.stroke();
   }
 
   // Auto-rotate; pause while dragging, off-screen or in a hidden tab.
   var dragging = false, visible = true, last = null;
   function tick(t) {
-    if (last !== null && !dragging && visible && !document.hidden) {
-      rotation[0] = (rotation[0] + (t - last) * 0.012) % 360;
+    now = t;
+    if (last !== null && visible && !document.hidden) {
+      if (!dragging) rotation[0] = (rotation[0] + (t - last) * 0.012) % 360;
       draw();
     }
     last = t;
