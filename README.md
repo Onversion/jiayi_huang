@@ -45,6 +45,7 @@ python -m http.server 8000 --directory site
 - `name`：显示在浏览器标签标题中。
 - `site_url`：网站正式地址。
 - `goatcounter`：GoatCounter 站点代码（`https://xxx.goatcounter.com` 中的 `xxx`），留空则不显示访客地球、也不计数；`goatcounter_since`：从哪天起统计访客国家。
+- `visitor_api`：Cloudflare Worker 地址（见“访客地球”），留空则地球只用 Actions 每天生成的 `visitors.json`。
 
 ### `config/scholars.yml`
 
@@ -109,16 +110,27 @@ Essential Readings 按文件中的顺序以单栏显示在 Research 页顶部。
 
 以 2026-12 的真实 OpenAlex 数据测试：18 位学者共 781 条记录，主题过滤后保留约一半；按 `per_scholar: 1` 后 Research 列表显示 16 条（Sangwoo Park 未配置 OpenAlex；Simeone 与 Farzaneh 的最新论文为合著，合并为一条）。被排除的主要是纯工程、系统、视觉等方向的论文，以及同名作者混入的无关论文。
 
-## 访客地球（GoatCounter）
+## 访客地球（GoatCounter + Cloudflare Worker）
 
-- 每个页面最底部右下角显示一个可拖动、自动旋转的地球，橙色圆点标出有访客的国家。地球由 `assets/globe.js` 用 d3 绘制，陆地轮廓来自 `assets/land-110m.json`（world-atlas / Natural Earth）。
+- 每个页面最底部右下角显示一个可拖动、自动旋转的地球，橙色圆点标出有访客的国家。地球由 `assets/globe.js` 用 d3 绘制，陆地轮廓来自 `assets/land-110m.json`（world-atlas / Natural Earth），各国坐标来自 `assets/country_centroids.json`（world-countries）。
 - 计数使用 [GoatCounter](https://www.goatcounter.com)（免费、注重隐私、无 Cookie）。GoatCounter 的 `count.js` 会自动忽略 `localhost` 和 `file://` 预览，本地调试不会产生虚假访问。
-- **只有你能看到具体访问数据**：网站上只发布有访客的国家坐标（`visitors.json`），不包含任何访问次数；具体的访问量、页面、来源、时间等只在 GoatCounter 后台显示，后台需要登录。请保持 GoatCounter 设置里“公开查看统计”（public view）一类的选项为关闭，这也是默认设置。
-- 访客地球的数据每小时由 Actions 更新一次，所以新访客的圆点最多约 1 小时后出现（GitHub 定时任务可能延迟）。若 GoatCounter 暂时无法访问，会沿用网站上现有的圆点，不会清空地球。
-- 首次设置：
-  1. 在 https://www.goatcounter.com 注册，站点代码填一个名字（例如 `jiayi-huang`，即 `https://jiayi-huang.goatcounter.com`），把它填入 `config/profile.yml` 的 `goatcounter`。
-  2. 登录后进入 Settings > API，新建一个 token，只勾选 **Read statistics**。
+- **实时数据**：地球从 Cloudflare Worker（`worker/worker.js`，地址填在 `config/profile.yml` 的 `visitor_api`）读取有访客的国家，页面打开期间每分钟刷新一次；Worker 对 GoatCounter 的结果缓存 60 秒，所以新访客的圆点约 1–2 分钟内出现。
+- **备用数据**：Worker 不可用时，地球改用 Actions 每天生成的 `visitors.json`（`visitors.py`）；GoatCounter 暂时无法访问时，沿用网站上现有的圆点，不会清空地球。
+- **只有你能看到具体访问数据**：Worker 和 `visitors.json` 都只公开有访客的国家（代码或坐标），不包含任何访问次数；GoatCounter token 只保存在 Worker 和 GitHub Secret 中，不会进入网页。具体的访问量、页面、来源、时间等只在 GoatCounter 后台显示，后台需要登录。请保持 GoatCounter 设置里“公开查看统计”（public view）一类的选项为关闭，这也是默认设置。
+- 首次设置 GoatCounter：
+  1. 在 https://www.goatcounter.com 注册，站点代码（当前为 `jiayi-huang`）填入 `config/profile.yml` 的 `goatcounter`。
+  2. 点右上角用户菜单 > **API**（`https://jiayi-huang.goatcounter.com/user/api`），新建 token，只勾选 **Read statistics**。
   3. 在 GitHub 仓库 Settings > Secrets and variables > Actions 新建 Secret `GOATCOUNTER_API_KEY`，值为该 token。
+- 部署 Cloudflare Worker（只需一次）：
+  1. 登录 https://dash.cloudflare.com，进入 **Workers & Pages** > **Create** > **Create Worker**（选 “Hello World” / 从模板开始均可），取个名字（例如 `visitor-globe`），点 **Deploy**。
+  2. 点 **Edit code**，把编辑器里的内容全部替换为 `worker/worker.js` 的内容，点 **Deploy**。
+  3. 回到该 Worker 的 **Settings** > **Variables and Secrets**，添加：
+     - `GOATCOUNTER_SITE`（Text）：`jiayi-huang`
+     - `GOATCOUNTER_SINCE`（Text）：`2026-12-01`
+     - `ALLOWED_ORIGIN`（Text）：`https://onversion.github.io`
+     - `GOATCOUNTER_API_KEY`（**Secret**）：与 GitHub Secret 相同的 token
+  4. 在浏览器打开 Worker 地址（形如 `https://visitor-globe.<你的子域>.workers.dev`），应看到 `{"countries":[...]}`；把这个地址填入 `config/profile.yml` 的 `visitor_api`，推送即可。
+  5. 以后修改了 `worker/worker.js`，需要在 Cloudflare 编辑器中重新粘贴并 Deploy（仓库里的文件不会自动同步到 Cloudflare）。
 - 此前使用的 MapMyVisitors 地球插件请求能发出但后台不计数，图片版地图又不是地球样式，因此都已弃用。
 
 ## 部署
@@ -128,8 +140,8 @@ Essential Readings 按文件中的顺序以单栏显示在 Research 页顶部。
 - 仓库 [Onversion/jiayi_huang](https://github.com/Onversion/jiayi_huang)，分支 `main`；Pages 的 Source 为 **GitHub Actions**；仓库 Secret 中已配置 `OPENALEX_API_KEY` 和 `GOATCOUNTER_API_KEY`。
 - 工作流 `.github/workflows/deploy.yml`（Update and publish radar）：
   - 每周一 06:17 UTC 或手动触发（Actions > Run workflow）：`update.py` 抓取 OpenAlex → 有新数据时由 `radar-bot` 提交 `data/updates.json` → `visitors.py` 更新访客地球 → `build.py` 构建 → 发布到 Pages。
-  - 每小时第 41 分钟：只运行 `visitors.py` 更新访客地球并重新发布，不抓取 OpenAlex，也不提交任何文件。
-  - 推送到 `main`：同样只更新访客地球并重新发布。
+  - 每天 03:41 UTC：只运行 `visitors.py` 更新访客地球的备用数据并重新发布，不抓取 OpenAlex，也不提交任何文件。
+  - 推送到 `main`：同样只更新访客地球备用数据并重新发布。
   - GitHub 的定时任务可能延迟；公开仓库连续 60 天没有提交时，GitHub 会自动停用定时任务，需在 Actions 页面重新启用。
 - 运行记录在仓库的 Actions 页面查看；某次失败时旧网站保持不变，修复后可点 **Re-run all jobs** 重跑。
 
@@ -169,13 +181,13 @@ config/      profile.yml（姓名、网站地址、GoatCounter）、scholars.yml
              topic_filter.yml（Research 主题过滤）
 templates/   base.html（导航栏与访客地球）、home.html（Home）、scholars.html（卡片墙）、
              detail.html（学者详情）、feed.html（Research 与 Essential Readings）、items.html（论文/新闻条目）
-assets/      style.css、search.js、globe.js 与 land-110m.json（访客地球）、home/home.css、home/images/（Home 图片）、scholars/（学者头像）、books/（读物封面）
-data/        updates.json（自动更新的论文与新闻）、country_centroids.json（各国坐标）、
-             visitors.json（visitors.py 生成，不提交）
+assets/      style.css、search.js、globe.js / land-110m.json / country_centroids.json（访客地球）、home/home.css、home/images/（Home 图片）、scholars/（学者头像）、books/（读物封面）
+data/        updates.json（自动更新的论文与新闻）、visitors.json（visitors.py 生成，不提交）
 build.py     生成静态网站到 site/
 update.py    从 OpenAlex / RSS 拉取更新（每周一由 GitHub Actions 自动运行）
-visitors.py  从 GoatCounter 取访客国家，生成访客地球的坐标点（每小时运行）
-.github/     workflows/deploy.yml（每周一更新论文、每小时更新访客地球，构建并发布到 GitHub Pages）
+visitors.py  从 GoatCounter 取访客国家，生成访客地球的备用坐标点（每天运行）
+worker/      worker.js（Cloudflare Worker，实时向访客地球提供访客国家）
+.github/     workflows/deploy.yml（每周一更新论文、每天更新访客地球备用数据，构建并发布到 GitHub Pages）
 site/        build.py 的输出，每次构建都会删除重建，已在 .gitignore 中，不要手动修改
 ```
 

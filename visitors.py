@@ -10,7 +10,7 @@ the points already published on the live site are reused, so a hiccup never
 empties the globe.
 """
 import json, os, sys
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import requests
@@ -22,13 +22,14 @@ profile = yaml.safe_load((ROOT / 'config/profile.yml').read_text(encoding='utf-8
 site = profile.get('goatcounter')
 since = str(profile.get('goatcounter_since') or '2026-12-01')
 live_url = profile.get('site_url', '').rstrip('/') + '/visitors.json'
-centroids = json.loads((ROOT / 'data/country_centroids.json').read_text(encoding='utf-8'))
+centroids = json.loads((ROOT / 'assets/country_centroids.json').read_text(encoding='utf-8'))
 
 
 def fetch_countries(token):
     """Return the set of ISO country codes with at least one visit."""
     api = f'https://{site}.goatcounter.com/api/v0/stats/locations'
-    end = datetime.now(timezone.utc).replace(minute=0, second=0, microsecond=0)
+    # Hour-rounded, and one hour ahead so the current hour's visits count.
+    end = datetime.now(timezone.utc).replace(minute=0, second=0, microsecond=0) + timedelta(hours=1)
     params = {'start': f'{since}T00:00:00Z', 'end': end.strftime('%Y-%m-%dT%H:%M:%SZ'), 'limit': 100}
     headers = {'Authorization': f'Bearer {token}', 'Content-Type': 'application/json'}
     codes, offset = set(), 0

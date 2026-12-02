@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   schedule:
     - cron: '17 6 * * 1'   # every Monday 06:17 UTC: OpenAlex/RSS + globe
-    - cron: '41 * * * *'   # every hour: refresh visitor globe only
+    - cron: '41 3 * * *'   # daily: refresh the globe's fallback visitors.json
   push:
     branches: [main]
 permissions:

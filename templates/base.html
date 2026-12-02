@@ -26,7 +26,7 @@
 <!-- Visitor globe, bottom-right of every page. Visits are counted by
      GoatCounter (count.js ignores localhost and file:// previews); the globe
      shows only which countries visitors came from, never how many. -->
-<div class="visitor-globe"><canvas id="visitor-globe" data-base="{{base}}" role="img" aria-label="Globe showing where visitors come from"></canvas></div>
+<div class="visitor-globe"><canvas id="visitor-globe" data-base="{{base}}" data-api="{{profile.visitor_api or ''}}" role="img" aria-label="Globe showing where visitors come from"></canvas></div>
 <script data-goatcounter="https://{{profile.goatcounter}}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>

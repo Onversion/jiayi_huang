@@ -8,3 +8,7 @@ site_url: https://onversion.github.io/jiayi_huang/
 goatcounter: jiayi-huang
 # Count visitor countries from this date (YYYY-MM-DD).
 goatcounter_since: 2026-12-01
+# URL of the Cloudflare Worker (worker/worker.js) that serves live visitor
+# countries to the globe. Leave empty to use only the visitors.json built by
+# GitHub Actions (updated daily).
+visitor_api:
