@@ -18,12 +18,13 @@
     ],
     "keywords": [
       "multiple comparisons",
-      "statistical guarantees",
-      "p-values",
+      "reliability guarantees",
       "E-value",
-      "concentration inequalities",
-      "information-theoretic constraints",
-      "reliability requirements"
+      "e-processes",
+      "anytime-valid inference",
+      "prediction-powered inference",
+      "batch calibration",
+      "image classification"
     ]
   },
   {
@@ -356,7 +357,7 @@
     "date": "2026-09-01",
     "url": "https://doi.org/10.1109/pimrc69400.2026.11711614",
     "kind": "Publication",
-    "summary": "Atomic receivers based on Rydberg vapor cells as sensors of electromagnetic fields offer a promising alternative to conventional radio frequency front-ends. In multi-antenna configurations, the magnitude-only, phase-insensitive measurements produced by atomic receivers pose challenges for traditional detection methods. Existing solutions rely on two-step iterative optimization processes, which suffer from cascaded channel estimation errors and high computational complexity. We propose a channel state information (CSI)-free symbol detection method based on in-context learning (ICL), which directly maps pilot-response pairs to data symbol predictions without explicit channel estimation. Simulation results show that ICL achieves competitive accuracy with {higher computational efficiency} compared to existing solutions.",
+    "summary": "Atomic receivers that use Rydberg vapor cells to sense electromagnetic fields offer a promising alternative to conventional radio-frequency front-ends. In multi-antenna configurations, the magnitude-only, phase-insensitive measurements produced by atomic receivers pose challenges for traditional detection methods. Existing solutions rely on two-step iterative optimization that suffers from cascaded channel-estimation errors and high computational complexity. We propose a channelstate-information (CSI)-free symbol-detection method based on in-context learning (ICL) that directly maps pilot-response pairs to data-symbol predictions without explicit channel estimation. Simulations show that ICL achieves competitive accuracy with higher computational efficiency than existing approaches.",
     "topics": [
       "T10125",
       "T12131",
@@ -368,11 +369,10 @@
       "Electrical and Electronic Engineering"
     ],
     "keywords": [
-      "symbol detection",
       "in-context learning",
       "MIMO receivers",
+      "pilot response",
       "channel state information",
-      "multiple antennas",
       "computational efficiency"
     ]
   },
@@ -383,7 +383,7 @@
     "date": "2026-09-01",
     "url": "https://doi.org/10.1109/pimrc69400.2026.11711879",
     "kind": "Publication",
-    "summary": "Stacked intelligent metasurfaces (SIMs) have recently emerged as a promising architecture for large-scale beamforming systems, including cell-free massive MIMO (CF-mMIMO), due to their cost-effective wave-domain signal processing capabilities. However, existing algorithms for the joint optimization of digital and SIM-enabled wave-domain beamforming typically incur prohibitive computational complexity. In this work, we propose an efficient alternating optimization (AO) algorithm for weighted sum-rate maximization in SIM-assisted CF-mMIMO systems employing hybrid digital-wave beamforming. Unlike prior approaches that rely on general-purpose optimization solvers or per-element gradient ascent methods, the proposed algorithm updates the digital and wave-domain beamforming variables on a per-access point (AP) or per-SIM-layer basis, enabling closed-form updates at each step. Numerical results demonstrate that the proposed algorithm reduces the computational complexity by more than 99\\% compared to existing algorithms while achieving nearly identical sum-rate performance.",
+    "summary": "Stacked intelligent metasurfaces (SIMs) have recently emerged as a promising architecture for large-scale beamforming systems, including cell-free massive MIMO (CF-mMIMO), due to their cost-effective wave-domain signal processing capabilities. However, existing algorithms for the joint optimization of digital and SIM-enabled wave-domain beamforming typically incur prohibitive computational complexity. In this work, we propose an efficient alternating optimization (AO) algorithm for weighted sum-rate maximization in SIM-assisted CF-mMIMO systems employing hybrid digital-wave beamforming. Unlike prior approaches that rely on general-purpose optimization solvers or per-element gradient ascent methods, the proposed algorithm updates the digital and wave-domain beamforming variables on a per-access point (AP) or per-SIM-layer basis, enabling closed-form updates at each step. Numerical results demonstrate that the proposed algorithm reduces the computational complexity by more than 99% compared to existing algorithms while achieving nearly identical sum-rate performance.",
     "topics": [
       "T11458",
       "T10936",
@@ -2729,12 +2729,13 @@
     ],
     "keywords": [
       "multiple comparisons",
-      "statistical guarantees",
-      "p-values",
+      "reliability guarantees",
       "E-value",
-      "concentration inequalities",
-      "information-theoretic constraints",
-      "reliability requirements"
+      "e-processes",
+      "anytime-valid inference",
+      "prediction-powered inference",
+      "batch calibration",
+      "image classification"
     ]
   },
   {
@@ -2826,7 +2827,7 @@
     "date": "2026-08-01",
     "url": "https://doi.org/10.23919/jcn.2025.000131",
     "kind": "Publication",
-    "summary": "Open RAN (O-RAN) fosters multi-vendor interoperability and data-driven control but simultaneously introduces the challenge of coordinating pre-trained xApps that may produce conflicting actions. Although O-RAN specifications mandate offline training and validation to prevent the deployment of untrained or inadequately tested models, operational conflicts can still arise under dynamic and context-dependent conditions. This work proposes a scheduler-based conflict mitigation framework to address these challenges without requiring training xApps together or further xApp re-training. By examining an indirect conflict involving power and resource block allocation xApps and employing an Advantage Actor-Critic (A2C) approach to train both xApps and the scheduler, we illustrate that a straightforward A2C-based scheduler improves performance relative to independently deployed xApps and conflicting cases. Notably, among all tested deployment scenarios (including individual xApp deployment, multiple conflicting xApps, and limited scheduler configurations), augmenting the system with baseline xApps and enabling the scheduler to select from a broader pool achieves the highest total transmission rate, thereby underscoring the importance of adaptive scheduling mechanisms. These findings highlight the context-dependent nature of conflicts in automated network management, as two xApps may conflict under certain conditions but coexist under others. Consequently, the ability to dynamically update and adapt the scheduler to accommodate diverse operational intents is vital for future network deployments. By offering dynamic scheduling without re-training xApps, this framework advances practical conflict resolution solutions while supporting real-world scalability.",
+    "summary": "Open RAN (O-RAN) enables multi-vendor interoperability and data-driven RAN control through independently developed xApps, yet concurrent xApps can still issue conflicting actions even when each model is trained and validated offline. This paper proposes a context-aware scheduler in the Near-RT RIC that mitigates xApp conflicts by selecting which pre-trained xApp policies are allowed to update RAN control parameters under the current network context and operator intent. The scheduler is trained offline using advantage actor-critic (A2C) while treating the xApps as immutable components. We study an indirect conflict between a power allocation xApp and a resource block group (RBG) allocation xApp and evaluate two scheduling policies: (i) dynamic prioritization with action retention and (ii) baseline-augmented coordination that includes deterministic equal allocation controllers as safe modes. Simulation results in a multi-cell downlink OFDM setting show that uncoordinated concurrent deployment can incur substantial throughput loss relative to single xApp baselines, whereas the proposed scheduler consistently improves normalized throughput and reduces discarded traffic across diverse traffic and mobility contexts. The baseline-augmented policy yields the best performance by enlarging the scheduler action repertoire and enabling context-dependent composition of learned and baseline decisions. Overall, the results highlight the context-dependent nature of xApp conflicts and demonstrate that coordination can be achieved without joint xApp training, digital twin action scoring, or postdeployment model modification.",
     "topics": [
       "T10714",
       "T11409",
@@ -2837,13 +2838,13 @@
       "Electrical and Electronic Engineering"
     ],
     "keywords": [
-      "context-aware scheduling",
       "Open RAN",
-      "network automation",
+      "power allocation",
       "Advantage Actor-Critic",
-      "dynamic scheduling",
+      "dynamic prioritization",
       "multi-vendor interoperability",
-      "transmission rate"
+      "OFDM downlink",
+      "throughput loss"
     ]
   },
   {
@@ -2959,11 +2960,11 @@
     "date": "2025-06-22",
     "url": "https://doi.org/10.1109/isit63088.2025.11195527",
     "kind": "Publication",
-    "summary": "The information bottleneck (IB) problem is a widely studied framework in machine learning for extracting compressed features that are informative for downstream tasks. However, current approaches to solving the IB problem rely on a heuristic tuning of hyperparameters, offering no guarantees that the learned features satisfy information-theoretic constraints. In this work, we introduce a statistically valid solution to this problem, referred to as IB via multiple hypothesis testing (IB-MHT), which ensures that the learned features meet the IB constraints with high probability, regardless of the size of the available dataset. The proposed methodology builds on Pareto testing and learn-then-test (LTT), and it wraps around existing IB solvers to provide statistical guarantees on the IB constraints. We demonstrate the performance of IB-MHT on classical and deterministic IB formulations, including experiments on distillation of language models. The results validate the effectiveness of IB-MHT in outperforming conventional methods in terms of statistical robustness and reliability.",
+    "summary": "The information bottleneck (IB) problem is a widely studied framework in machine learning for extracting compressed features that are informative for downstream tasks. However, current approaches to solving the IB problem rely on a heuristic tuning of hyperparameters, offering no guarantees that the learned features satisfy information-theoretic constraints. In this work, we introduce a statistically valid solution to this problem, referred to as IB via multiple hypothesis testing (IB-MHT), which ensures that the learned features meet the IB constraints with high probability, regardless of the size of the available dataset. The proposed methodology builds on Pareto testing and learn-then-test (LTT), and it wraps around existing IB solvers to provide statistical guarantees on the IB constraints. We demonstrate the performance of IB-MHT on classical and deterministic IB formulations, validating the effectiveness of IB-MHT in outperforming conventional methods in terms of statistical robustness and reliability.",
     "topics": [
       "T11612",
-      "T12535",
-      "T12072"
+      "T12072",
+      "T10320"
     ],
     "subfields": [
       "Artificial Intelligence"
@@ -2973,8 +2974,7 @@
       "multiple comparisons",
       "statistical guarantees",
       "feature compression",
-      "information-theoretic constraints",
-      "statistical robustness"
+      "information-theoretic constraints"
     ]
   },
   {
@@ -3674,11 +3674,11 @@
     "date": "2026-07-16",
     "url": "https://doi.org/10.48550/arxiv.2607.15196",
     "kind": "Publication",
-    "summary": "We present a novel viewpoint for uncertainty quantification. Uncertainty measures are not primitives, in need of axioms and argumentation, but instead consequences, of higher-level modelling decisions. We show how epistemic and aleatoric uncertainty measures can be derived via decomposition of a subjective risk, based on a strictly proper loss. Reverse cross entropy provides a prominent example, where decomposition recovers the classic information-theoretic uncertainty terms. The same approach recovers numerous measures previously proposed across the UQ literature, providing them a common theoretical foundation. This suggests a new approach to UQ: given a modelling scenario and strictly proper loss, the corresponding epistemic and aleatoric terms are induced by the subjective-risk decomposition. We then extend our view to learning theory: we introduce and analyse subjective risk analogues of excess risk, approximation error and estimation error, and identify the connections to UQ. We consider this a first step towards a full learning-theoretic framework for uncertainty quantification.",
+    "summary": "We present a new view of uncertainty quantification (UQ), in which uncertainty measures are not primitives to be defined and debated, but instead consequences of modelling and evaluation choices. We argue that subjective risk provides a natural route to unify and extend the field. Given a chosen model and strictly proper loss, the corresponding subjective risk admits decompositions where the components have meaningful interpretations for UQ. We first show how familiar measures of epistemic/aleatoric uncertainty emerge from the expected subjective risk, such as Gal's (2016) information-theoretic terms and other more recent proposals. Next, we show how the geometry induced by the proper loss explains how entropy-based and variance-based measures are rooted in the same principle. Another decomposition allows us to connect UQ to statistical learning theory---showing how predictive uncertainty can change with the data, model capacity, and computation available to the learner. Altogether, this provides both a unifying perspective on previous literature and a first step towards a full learning-theoretic framework for uncertainty quantification.",
     "topics": [
       "T12814",
-      "T10928",
-      "T11689"
+      "T11689",
+      "T10928"
     ],
     "subfields": [
       "Artificial Intelligence",
@@ -3686,12 +3686,13 @@
     ],
     "keywords": [
       "uncertainty quantification",
+      "subjective risk",
+      "risk decomposition",
       "epistemic uncertainty",
       "aleatoric uncertainty",
-      "excess risk",
-      "approximation error",
-      "estimation error",
-      "learning theory"
+      "statistical learning theory",
+      "forecast uncertainty",
+      "model capacity"
     ]
   },
   {
@@ -3701,22 +3702,24 @@
     "date": "2026-06-01",
     "url": "https://doi.org/10.23919/fusion67272.2026.11726762",
     "kind": "Publication",
-    "summary": "",
+    "summary": "Modern safety-critical systems rely on multiple sensors and must fuse outputs from multiple processing streams under uncertainty. Credal sets offer a natural way to represent this uncertainty and provide a geometric structure for uncertainty-aware multi-source fusion. While prior work often treats the fusion rule as a heuristic design choice, we show that the optimal fusion rule is theoretically dictated by the selected aleatoric uncertainty (AU) functional and its order-theoretic behavior. We study two canonical credal fusion operators, i.e., conjunctive fusion, defined as the intersection of credal sets, and disjunctive fusion, defined as the core induced by the pointwise minimum of their lower probabilities. We prove that the choice between them is deterministic, i.e., if the chosen AU functional is inclusion-monotone (AU increases as the credal set grows), then conjunctive fusion minimizes uncertainty; if it is inclusion-antitone (AU decreases as the credal set grows), then disjunctive fusion is optimal. Thus, operator selection is not empirical or ad hoc, but follows directly from the monotonicity properties of the downstream objective. For finite outcome spaces, we further provide a polyhedral characterization of the disjunctive fusion core and a dual feasibility criterion ensuring coherence. We validate these predictions in a multi-sensor image classification setting under distribution shift on CIFAR10, CIFAR100, and SVHN. Using ResNet architectures, we find that AU-guided fusion improves calibration and stabilizes performance under shift relative to fixed fusion strategies. On CIFAR10, predictive accuracy improves by up to 24%, and on SVHN by up to 16%. Calibration error is reduced by up to 68.64% on CIFAR10 and 20% on SVHN.",
     "topics": [
       "T11303",
-      "T10711",
-      "T12879"
+      "T11689",
+      "T11010"
     ],
     "subfields": [
-      "Artificial Intelligence",
-      "Computer Networks and Communications"
+      "Artificial Intelligence"
     ],
     "keywords": [
-      "Dempster-Shafer theory",
-      "data fusion",
-      "decision-making",
-      "belief functions",
-      "uncertainty reasoning"
+      "credal sets",
+      "multi-source data fusion",
+      "aleatoric uncertainty",
+      "lower probabilities",
+      "polyhedral characterization",
+      "distribution shift",
+      "uncertainty calibration",
+      "safety-critical systems"
     ]
   },
   {
@@ -3907,27 +3910,21 @@
     "date": "2025-12-05",
     "url": "https://doi.org/10.48550/arxiv.2512.05526",
     "kind": "Publication",
-    "summary": "Uncertainty Quantification (UQ) presents a pivotal challenge in the field of Artificial Intelligence (AI), profoundly impacting decision-making, risk assessment and model reliability. In this paper, we introduce Credal and Interval Deep Evidential Classifications (CDEC and IDEC, respectively) as novel approaches to address UQ in classification tasks. CDEC and IDEC leverage a credal set (closed and convex set of probabilities) and an interval of evidential predictive distributions, respectively, allowing us to avoid overfitting to the training data and to systematically assess both epistemic (reducible) and aleatoric (irreducible) uncertainties. When those surpass acceptable thresholds, CDEC and IDEC have the capability to abstain from classification and flag an excess of epistemic or aleatoric uncertainty, as relevant. Conversely, within acceptable uncertainty bounds, CDEC and IDEC provide a collection of labels with robust probabilistic guarantees. CDEC and IDEC are trained using standard backpropagation and a loss function that draws from the theory of evidence. They overcome the shortcomings of previous efforts, and extend the current evidential deep learning literature. Through extensive experiments on MNIST, CIFAR-10 and CIFAR-100, together with their natural OoD shifts (F-MNIST/K-MNIST, SVHN/Intel, TinyImageNet), we show that CDEC and IDEC achieve competitive predictive accuracy, state-of-the-art OoD detection under epistemic and total uncertainty, and tight, well-calibrated prediction regions that expand reliably under distribution shift. An ablation over ensemble size further demonstrates that CDEC attains stable uncertainty estimates with only a small ensemble.",
+    "summary": "Credal Bayesian Deep Learning (CBDL) brings Bayesian sensitivity analysis to deep learning by propagating sets of priors and likelihoods to sets of posterior predictives, called predictive credal sets. Its implementation requires specifying these priors and likelihoods, and approximating multiple posterior and posterior predictive distributions, which can be computationally demanding. In this paper, we introduce Credal and Interval Deep Evidential Classifications (CDEC and IDEC, respectively), which construct predictive credal sets for classification using evidential networks and avoid integration over network weights at deployment. CDEC forms a convex hull of evidential posterior predictives, and retains the predictive structure of a single prior/multiple likelihoods restriction of CBDL. IDEC constructs a predictive credal set from a single evidential predictor by allowing controlled perturbations of its predicted class probabilities. We develop a method for selecting the perturbation size using predictions from a fitted CDEC or CBDL model on separate calibration data. This controls, on average, how much IDEC can underestimate decision risks assessed by that model. Our experiments show competitive classification accuracy on clean data and lower costs for computing class probabilities relative to a restricted CBDL baseline. They also show that closer approximation to the reference can require larger IDEC prediction regions.",
     "topics": [
       "T11689",
-      "T10036",
-      "T11303"
+      "T11303",
+      "T12814"
     ],
     "subfields": [
-      "Artificial Intelligence",
-      "Computer Vision and Pattern Recognition"
+      "Artificial Intelligence"
     ],
     "keywords": [
-      "credal sets",
       "evidential deep learning",
-      "uncertainty quantification",
-      "epistemic uncertainty",
-      "aleatoric uncertainty",
-      "out-of-distribution detection",
-      "distribution shift",
-      "classification",
+      "Bayesian sensitivity analysis",
+      "decision risk",
       "calibration",
-      "ensemble size"
+      "uncertainty quantification"
     ]
   },
   {
@@ -5216,10 +5213,10 @@
     "date": "2026-06-23",
     "url": "https://doi.org/10.48550/arxiv.2606.25197",
     "kind": "Publication",
-    "summary": "Learning effective policies for adaptive data acquisition remains challenging: posterior-based methods rely on surrogate models and posterior approximations that can be misspecified or biased, while direct policy-learning methods map from historical observations and fail to exploit available model representations, making learning harder. We introduce policy learning with belief representations (POLAR), based on the insight that optimal data acquisition depends on the observation history only through a sufficient belief state. Specifically, POLAR decouples representation learning from policy learning by leveraging pretrained predictive foundation models as belief-state encoders, training a policy head on top of their representations. This yields a simple, unified amortised policy learning framework for Bayesian experimental design, Bayesian optimisation, and active learning, differing only in the task-specific utility used to train the policy. Empirically, we find that POLAR outperforms state-of-the-art amortised methods across diverse tasks while requiring far fewer training samples, demonstrating a significant step in the scalability and efficiency of amortised data acquisition.",
+    "summary": "Learning effective policies for adaptive data acquisition remains challenging: methods that select queries using explicit posterior approximations can be limited by the difficulty of inference, while policies learned directly from observation histories must jointly learn useful representations and acquisition strategies, making learning harder. To address this, we introduce policy learning with belief representations (POLAR), based on the insight that optimal data acquisition depends on the observation history only through a sufficient belief state. Specifically, POLAR decouples representation learning from policy learning by leveraging pretrained predictive foundation models as belief-state encoders and training a policy head on top of their representations. This yields a simple, unified amortised policy learning framework for Bayesian experimental design, Bayesian optimisation, and active learning, differing only in the task-specific utility used to train the policy. Empirically, we find that POLAR outperforms state-of-the-art amortised methods across diverse tasks while requiring far fewer training samples, demonstrating a significant step in the scalability and efficiency of amortised data acquisition.",
     "topics": [
       "T12101",
-      "T12814",
+      "T12072",
       "T10462"
     ],
     "subfields": [
@@ -5232,7 +5229,8 @@
       "Bayesian experimental design",
       "Bayesian optimization",
       "active learning (machine learning)",
-      "representation learning"
+      "representation learning",
+      "query selection"
     ]
   },
   {
@@ -9690,7 +9688,11 @@
     "subfields": [
       "Transportation"
     ],
-    "keywords": []
+    "keywords": [
+      "user equilibrium",
+      "traffic assignment",
+      "verified computation"
+    ]
   },
   {
     "scholar": "ying-jin",
@@ -12177,7 +12179,7 @@
     "date": "2026-03-01",
     "url": "https://doi.org/10.1109/satml68715.2026.00044",
     "kind": "Publication",
-    "summary": "Safety-critical environments are inherently dynamic. Distribution shifts, emerging vulnerabilities, and evolving requirements demand continuous updates to machine learning models. Yet even benign parameter updates can have unintended consequences, such as catastrophic forgetting in classical models or alignment drift in foundation models. Existing heuristic approaches (e.g., regularization, parameter isolation) can mitigate these effects but cannot certify that updated models continue to satisfy required performance specifications. We address this problem by introducing a framework for provably safe model updates. Our approach first formalizes the problem as computing the largest locally invariant domain (LID): a connected region in parameter space where all points are certified to satisfy a given specification. While exact maximal LID computation is intractable, we show that relaxing the problem to parameterized abstract domains (orthotopes, zonotopes) yields a tractable primal-dual formulation. This enables efficient certification of updates - independent of the data or algorithm used - by projecting them onto the safe domain. Our formulation further allows computation of multiple approximately optimal LIDs, incorporation of regularization-inspired biases, and use of lookahead data buffers. Across continual learning and foundation model fine-tuning benchmarks, our method matches or exceeds heuristic baselines for avoiding forgetting while providing formal safety guarantees.",
+    "summary": "Safety-critical environments are inherently dynamic. Distribution shifts, emerging vulnerabilities, and evolving requirements demand continuous updates to machine learning models. Yet even benign parameter updates can have unintended consequences, such as catastrophic forgetting in classical models or alignment drift in foundation models. Existing heuristic approaches (e.g., regularization, parameter isolation) can mitigate these effects but cannot certify that updated models continue to satisfy required performance specifications. We address this problem by introducing a framework for provably safe model updates. Our approach first formalizes the problem as computing the largest locally invariant domain (LID): a connected region in parameter space where all points are certified to satisfy a given specification. While exact maximal LID computation is intractable, we show that relaxing the problem to parameterized abstract domains (orthotopes, zonotopes) yields a tractable primal-dual formulation. This enables efficient certification of updates—independent of the data or algorithm used—by projecting them onto the safe domain. Our formulation further allows computation of multiple approximately optimal LIDs, incorporation of regularization-inspired biases, and use of look-ahead data buffers. Across continual learning and foundation model fine-tuning benchmarks, our method matches or exceeds heuristic baselines for avoiding forgetting while providing formal safety guarantees.",
     "topics": [
       "T10142",
       "T11689",
@@ -12192,9 +12194,11 @@
       "catastrophic forgetting",
       "continual learning",
       "foundation model fine-tuning",
+      "abstract domains",
       "zonotopes",
+      "primal-dual formulation",
       "alignment drift",
-      "distribution shift"
+      "safety-critical machine learning"
     ]
   },
   {
@@ -13544,28 +13548,26 @@
     "date": "2026-06-01",
     "url": "https://doi.org/10.1109/isit62367.2026.11653823",
     "kind": "Publication",
-    "summary": "Average treatment effects summarize how interventions change outcomes, but individualized decisions require predictions and outcome distributions of what would have happened to the same individual under an alternative treatment. We develop PO-Flow, a continuous normalizing flow framework that represents treatment-specific outcome distributions through invertible transport maps. It supports potential-outcome generation, conditional average treatment-effect estimation, factual-conditioned counterfactual prediction, and density evaluation. To address treatment imbalance in observational data, we incorporate cross-fitted inverse-probability weighting into the flow-matching loss. We establish sufficient conditions under which encoding a factual outcome and decoding under an alternative treatment recovers the individual counterfactual. Under shared exogenous noise and a common encoded reference distribution, scalar recovery follows from increasing noise-to-latent maps. For multivariate outcomes, we assume triangularity or a convex-gradient structure. These conditions distinguish fitting outcome distributions from recovering their causal correspondence. Experiments on four scalar benchmarks and seven multivariate or image settings, with dimensions up to 784, compare against ten scalar and five multivariate baselines. Controlled ablations show IPW improves all reported scalar counterfactual RMSE, PEHE, and potential-outcome RMSE. PO-Flow achieves the lowest PEHE and potential-outcome RMSE on all four scalar benchmarks and attains or ties the lowest mean in 26 of 35 multivariate dataset--metric comparisons.",
+    "summary": "Predicting potential and counterfactual outcomes from observational data is central to individualized decision-making, particularly in clinical settings where treatment choices must be tailored to each patient rather than guided solely by population averages. We propose PO-Flow, a continuous normalizing flow (CNF) framework for causal inference that jointly models potential outcome distributions and factual-conditioned counterfactual outcomes. Trained via flow matching, PO-Flow provides a unified approach to individualized potential outcome prediction, conditional average treatment effect estimation, and counterfactual prediction. By encoding an observed factual outcome and decoding under an alternative treatment, PO-Flow provides an encode–decode mechanism for factual-conditioned counterfactual prediction. In addition, PO-Flow supports likelihood-based evaluation of potential outcomes, enabling uncertainty-aware assessment of predictions. A supporting recovery guarantee is established under certain assumptions, and empirical results on benchmark datasets demonstrate strong performance across a range of causal inference tasks within the potential outcomes framework.",
     "topics": [
       "T10845",
-      "T12026",
-      "T13702"
+      "T13702",
+      "T12026"
     ],
     "subfields": [
       "Artificial Intelligence",
       "Statistics and Probability"
     ],
     "keywords": [
-      "counterfactual prediction",
       "potential outcomes",
-      "normalizing flows",
-      "average treatment effect",
+      "counterfactual prediction",
+      "continuous normalizing flows",
+      "flow matching",
+      "causal inference",
+      "personalized treatment",
       "conditional average treatment effect",
-      "inverse probability weighting",
-      "cross-fitting",
-      "treatment imbalance",
-      "individualized treatment decision-making",
-      "multivariate outcomes",
-      "causal inference"
+      "observational data",
+      "uncertainty quantification"
     ]
   },
   {
@@ -14670,11 +14672,11 @@
     "date": "2026-11-18",
     "url": "https://doi.org/10.48550/arxiv.2611.24892",
     "kind": "Publication",
-    "summary": "User simulators offer a scalable way to evaluate interactive agents, but how to assess their quality remains underexplored. In particular, it is unclear whether existing user simulator evaluation frameworks reliably detect meaningful failures in simulated user behavior. This uncertainty makes it difficult to interpret simulator evaluation. To understand what a high benchmark score tells us about simulator quality, we (meta-)evaluate the metrics themselves. To instantiate this meta-evaluation, we deliberately perturb simulated replays to induce failures such as altered goals, omitted constraints, premature stopping, and acceptance of broken work, then test whether the metrics penalize these failures. Evaluation methods from three prior studies detect only 5-6 of the 10 perturbations; their combined scores even favor populations instructed to accept broken work over unmodified controls. Motivated by these gaps, we propose a new evaluation suite that combines utility of user simulators for evaluating agents and two measures of fidelity to real users: population-level fidelity assesses collective interaction patterns, while trace-level fidelity assesses the preservation of individual users' goals, constraints, and persona. Under the same detection criterion, our evaluation suite detects all 10 perturbations. Evaluating six user simulators on 351 real multi-turn sessions in which 348 distinct users across 23 languages and agents work together to create and refine artifacts such as full-stack web apps, games, design assets, and automated workflows, we find that population-level measures can miss when a simulated user pursues the wrong goal, ignores a constraint, or behaves out of character, highlighting the need to assess fidelity at comprehensive granularities.",
+    "summary": "User simulators offer a scalable way to evaluate interactive agents, but how to assess their quality remains underexplored. In particular, it is unclear whether existing user simulator evaluation frameworks reliably detect meaningful failures in simulated user behavior. This uncertainty makes it difficult to interpret simulator evaluation. To understand what a high benchmark score tells us about simulator quality, we (meta-)evaluate the metrics themselves. To instantiate this meta-evaluation, we deliberately perturb simulated replays to induce identified failures, then test whether the metrics penalize these failures. Evaluation methods from four prior studies detect at most 6 of the 10 perturbation categories; some of their aggregated scores even favor populations instructed to accept broken work. Motivated by these gaps, we propose a new evaluation suite that combines utility of user simulators for evaluating agents and two measures of fidelity to real users: population-level fidelity assesses collective interaction patterns, while trace-level fidelity assesses the preservation of individual users' goals, constraints, and persona. Under the same detection criterion, our evaluation suite detects all 10 perturbations. We evaluated six user simulators on 351 real multi-turn sessions in which 348 distinct users across 23 languages and agents work together to create and refine artifacts such as full-stack web apps, games, design assets, and automated workflows. In this process, we find that single-level measures can miss when a simulated user pursues the wrong goal, ignores a constraint, or behaves out of character, highlighting the need to assess fidelity at comprehensive granularities. Project page: https://hengguangzhou.github.io/on-evaluating-user-simulators/",
     "topics": [
       "T12031",
-      "T10470",
-      "T10203"
+      "T10203",
+      "T10470"
     ],
     "subfields": [
       "Artificial Intelligence",
@@ -14687,7 +14689,8 @@
       "agent evaluation",
       "simulator fidelity",
       "meta-evaluation",
-      "evaluation metrics"
+      "evaluation metrics",
+      "perturbation analysis"
     ]
   },
   {
@@ -16920,7 +16923,7 @@
     "scholar": "rina-foygel-barber",
     "key": "https://openalex.org/W4415131635",
     "title": "Assumption-free stability for ranking problems",
-    "date": "2025-06-02",
+    "date": "2026-11-01",
     "url": "https://doi.org/10.48550/arxiv.2506.02257",
     "kind": "Publication",
     "summary": "In this work, we consider ranking problems among a finite set of candidates: for instance, selecting the top-$k$ items among a larger list of candidates or obtaining the full ranking of all items in the set. These problems are often unstable, in the sense that estimating a ranking from noisy data can exhibit high sensitivity to small perturbations. Concretely, if we use data to provide a score for each item (say, by aggregating preference data over a sample of users), then for two items with similar scores, small fluctuations in the data can alter the relative ranking of those items. Many existing theoretical results for ranking problems assume a separation condition to avoid this challenge, but real-world data often contains items whose scores are approximately tied, limiting the applicability of existing theory. To address this gap, we develop a new algorithmic stability framework for ranking problems, and propose two novel ranking operators for achieving stable ranking: the \\emph{inflated top-$k$} for the top-$k$ selection problem and the \\emph{inflated full ranking} for ranking the full list. To enable stability, each method allows for expressing some uncertainty in the output. For both of these two problems, our proposed methods provide guaranteed stability, with no assumptions on data distributions and no dependence on the total number of candidates to be ranked. Experiments on real-world data confirm that the proposed methods offer stability without compromising the informativeness of the output.",
@@ -18334,30 +18337,29 @@
   {
     "scholar": "aaditya-ramdas",
     "key": "https://openalex.org/W7170094557",
-    "title": "Gaffke's confidence interval for the mean of bounded data is inadmissible but asymptotically efficient",
+    "title": "A triply efficient finite-sample confidence interval for bounded means",
     "date": "2026-07-21",
     "url": "https://doi.org/10.48550/arxiv.2607.18661",
     "kind": "Publication",
-    "summary": "Given observations $\\mathbf x=(x_1,\\dots,x_n)$, Gaffke (2005) defined \\[ K_n(\\mathbf x)=\\mathbb{P}_{\\mathbf D}\\!\\left\\{\\sum_{i=1}^n x_iD_i\\le 1\\right\\}, \\qquad (D_0,D_1,\\ldots,D_n)\\sim\\mathrm{Dirichlet}(1,\\ldots,1), \\] and conjectured that it is a $p$-value whenever the inputs are independent e-values. Recently, Vlassis and Thomas (2026) proved this conjecture. Inverting the tests for observations in $[0,1]$ gives the confidence interval studied by Learned-Miller and Thomas (2020), which reduces to Clopper--Pearson for Bernoulli data. We give a finite- and large-sample account of Gaffke's test and interval. First, for every $\\mathbf x\\in[0,\\infty)^n$ and every elementary symmetric polynomial $e_k$, \\( K_n(\\mathbf x)e_k(\\mathbf x)\\le {n\\choose k}, \\) so the Gaffke $p$-value never larger than the SymPol $p$-value of Ming et al. (2026). However, Gaffke's p-value is inadmissible. For $n=2$, we construct a valid rule that is strictly smaller on mixed configurations and is the unique admissible rule that dominates $K_2$. A neutral-face extension proves inadmissibility of $K_n$ for every $n\\ge2$. If one independent uniform random variable is allowed, there is an even simpler full-dimensional improvement: on the upper orthant, where $K_n(\\mathbf x)=1/\\prod_i x_i$, replace it by $U/\\prod_i x_i$. The equal-tail Gaffke confidence interval $I_n$ is nevertheless first-order asymptotically efficient: for iid observations on $[0,1]$ with unknown variance $σ^2>0$, \\[ \\sqrt n\\,\\operatorname{Width}(I_n)\\longrightarrow 2σz_{1-α/2}\\qquad\\text{almost surely}. \\] Our simulations also find that, among a variety of bounded-mean intervals considered, the Gaffke interval is the shortest, including comparisons with a recent empirical Berry--Esseen procedure having the same first-order Gaussian target.",
+    "summary": "Given observations $\\mathbf x \\in \\mathbb R^n_+$, Gaffke defined a statistic $K_n(\\mathbf x)$ and conjectured that it is a p-value whenever the inputs are independent e-values. Recently, Vlassis and Thomas proved this conjecture. Given iid data in $[0,1]$, this can be used to derive Gaffke's confidence interval for their mean. We give a nuanced finite- and large-sample account of Gaffke's p-value and interval. We first find that Gaffke's p-value is inadmissible and can be improved. For $n=2$, we construct the unique admissible rule that dominates $K_2$. For $n\\ge3$, we construct a symmetric nonincreasing strict dominator, and find an admissible completion mechanism for any merger. Despite its inadmissibility, for iid data with unknown variance $σ^2>0$, the equal-tail Gaffke confidence interval $I_n$ is first-order asymptotically efficient (including sharp constants) in three different senses. First, at every fixed confidence level $1-α$, its asymptotic width exactly matches that of the central limit theorem (``Gaussian-efficient''). Second, it is efficient in the regime where $α\\to 0$, $n \\to \\infty$ such that $α= e^{-o(n)}$ (moderate deviations), and third, when $\\log(1/α)/n$ converges to a constant (large deviations). It is the only one we know of with this property. Our simulations also find that, among a variety of bounded-mean intervals and settings, Gaffke's is always the shortest.",
     "topics": [
       "T13500",
-      "T10968",
-      "T10136"
+      "T10136",
+      "T10968"
     ],
     "subfields": [
       "Statistics and Probability"
     ],
     "keywords": [
-      "inadmissibility",
-      "asymptotic efficiency",
-      "p-values",
       "E-value",
-      "Dirichlet distribution",
-      "elementary symmetric polynomials",
-      "bounded data",
-      "Clopper-Pearson interval",
-      "confidence interval width",
-      "uniform random variables",
+      "inadmissibility",
+      "admissible rules",
+      "finite-sample efficiency",
+      "asymptotic efficiency",
+      "moderate deviations",
+      "large deviations",
+      "shortest confidence interval",
+      "central limit theorem",
       "unknown variance"
     ]
   },
@@ -18734,7 +18736,7 @@
     "date": "2026-06-18",
     "url": "https://doi.org/10.1109/tkde.2026.3705464",
     "kind": "Publication",
-    "summary": "The global rollout of 5G networks has spurred the rapid deployments of edge servers for hosting latency-sensitive web applications, which improves quality of experience (QoE). However, current efforts fall short in the substantial energy costs associated with the 24/7 operation of edge servers and overlook user privacy by requiring accurate user information for service provision, eroding the sustainability of multi-access edge computing (MEC). To enhance the QoE and service performance while ensuring privacy in MEC, we systematically formulate the interaction among edge servers as a privacy-preserving experience-aware edge resource control (PEERC) problem. To address this, we conduct a global resource control and propose a collaborative resource allocation system named MERA. MERA leverages k-anonymity data obfuscation to protect user location and resource demand privacy while enhancing service performance and energy efficiency with mean-field multi-agent reinforcement learning. Extensive experiments based on a synthetic real-world dataset demonstrate that MERA significantly surpasses benchmarks in terms of QoE, user coverage, privacy, and energy efficiency by 1.18×, 1.24×, 1.63×, and 1.27× on average.",
+    "summary": "The global rollout of 5G networks has spurred the rapid deployments of edge servers for hosting latency-sensitive web applications, which improves quality of experience (QoE). However, current efforts fall short in the substantial energy costs associated with the 24/7 operation of edge servers and overlook user privacy by requiring accurate user information for service provision, eroding the sustainability of multi-access edge computing (MEC). To enhance the QoE and service performance while ensuring privacy in MEC, we systematically formulate the interaction among edge servers as a privacy-preserving experience-aware edge resource control (PEERC) problem. To address this, we conduct a global resource control and propose a collaborative resource allocation system named MERA. MERA leverages$k$-anonymity data obfuscation to protect user location and resource demand privacy while enhancing service performance and energy efficiency with mean-field multi-agent reinforcement learning. Extensive experiments based on a synthetic real-world dataset demonstrate that MERA significantly surpasses benchmarks in terms of QoE, user coverage, privacy, and energy efficiency by$1.18\\times$,$1.24\\times$,$1.63\\times$, and$1.27\\times$on average.",
     "topics": [
       "T10273",
       "T14098",
@@ -18749,7 +18751,8 @@
       "user privacy preservation",
       "multi-agent reinforcement learning",
       "energy efficiency",
-      "quality of experience"
+      "quality of experience",
+      "5G"
     ]
   },
   {
@@ -20118,10 +20121,13 @@
     ],
     "keywords": [
       "fine-grained evaluation",
+      "generative models",
       "tensor decomposition",
-      "human preference alignment",
       "sample efficiency",
+      "latent representations",
+      "calibration",
       "confidence intervals",
+      "leaderboards",
       "prompt quality"
     ]
   },
@@ -20883,6 +20889,233 @@
       "multi-task learning",
       "distant supervision",
       "factoid questions"
+    ]
+  },
+  {
+    "scholar": "osvaldo-simeone",
+    "key": "https://openalex.org/W7242320390",
+    "title": "In-Context Calibration of AI-Generated Radio Maps from Sparse Measurements",
+    "date": "2026-12-01",
+    "url": "https://doi.org/10.48550/arxiv.2612.02118",
+    "kind": "Publication",
+    "summary": "Radio maps support coverage planning and real-time network operation. While ray tracing yields site-specific radio maps at a high computational cost, learned models of ray tracing generate a radio map from environmental input in milliseconds. However, since they are typically trained on simulated data, such models inherit the simulation-to-reality bias of the ray tracer. Field measurements show that this bias is not a constant offset, as assumed in prior art, but a spatially correlated field. This paper therefore presents ICC-AIRMap, a location-aware, in-context calibration (ICC) scheme that corrects AI-generated radio maps from a few field measurements. Two realizations are developed: ICC-AIRMap-GP models the residual as a location-dependent Gaussian-process (GP) field, and ICC-AIRMap-CA applies cross-attention (CA) to the measurements as context tokens, learning the correction across deployments. The proposed methods are evaluated on a large-scale ray-traced dataset and a field-measurement campaign. On held-out data, both calibrations improve on the global affine correction with complementary strengths: ICC-AIRMap-GP reduces the interpolation error by up to 47% on a campus and 54% in an urban canyon, while ICC-AIRMap-CA attains the lowest extrapolation error on the campus at most measurement budgets, with prediction intervals at their nominal coverage. ICC-AIRMap-CA calibrates a map in less than 60 ms, up to 21 times faster than ICC-AIRMap-GP. A prior generated at 5.9 GHz is further calibrated across eight carriers between 690 MHz and 5.9 GHz without regeneration or retraining.",
+    "topics": [
+      "T10936",
+      "T10326",
+      "T10579"
+    ],
+    "subfields": [
+      "Computer Networks and Communications",
+      "Electrical and Electronic Engineering"
+    ],
+    "keywords": [
+      "radio maps",
+      "ray tracing",
+      "Gaussian processes",
+      "cross-attention",
+      "coverage planning",
+      "wireless network design",
+      "street canyon",
+      "prediction intervals"
+    ]
+  },
+  {
+    "scholar": "osvaldo-simeone",
+    "key": "https://openalex.org/W7242346413",
+    "title": "How to Recall Using Stochastic Quantum Spiking Neural Networks",
+    "date": "2026-12-01",
+    "url": "https://doi.org/10.48550/arxiv.2612.02535",
+    "kind": "Publication",
+    "summary": "Quantum spiking neurons keep state information between time steps: QLIF [1] neurons store memory in the measured qubit, while SQS [2] neurons use dedicated unmeasured qubits. This note introduces an SQS ansatz that adds a read gate per memory qubit, demonstrating long-term recall.",
+    "topics": [
+      "T10682",
+      "T10502",
+      "T12029"
+    ],
+    "subfields": [
+      "Atomic and Molecular Physics, and Optics",
+      "Electrical and Electronic Engineering",
+      "Theoretical Computer Science"
+    ],
+    "keywords": [
+      "memory retrieval",
+      "long-term memory",
+      "quantum neural networks"
+    ]
+  },
+  {
+    "scholar": "nicola-paoletti",
+    "key": "https://openalex.org/W4415135147",
+    "title": "Abstract Counterfactuals for Language Model Agents",
+    "date": "2025-01-01",
+    "url": "https://doi.org/10.52202/085713-2925",
+    "kind": "Publication",
+    "summary": "Counterfactual inference is a powerful tool for analysing and evaluating autonomous agents, but its application to language model (LM) agents remains challenging. Existing work on counterfactuals in LMs has primarily focused on token-level counterfactuals, which are often inadequate for LM agents due to their open-ended action spaces. Unlike traditional agents with fixed, clearly defined action spaces, the actions of LM agents are often implicit in the strings they output, making their action spaces difficult to define and interpret. Furthermore, the meanings of individual tokens can shift depending on the context, adding complexity to token-level reasoning and sometimes leading to biased or meaningless counterfactuals. We introduce \\emph{Abstract Counterfactuals}, a framework that emphasises high-level characteristics of actions and interactions within an environment, enabling counterfactual reasoning tailored to user-relevant features. Our experiments demonstrate that the approach produces consistent and meaningful counterfactuals while minimising the undesired side effects of token-level methods. We conduct experiments on text-based games and counterfactual text generation, while considering both token-level and latent-space interventions.",
+    "topics": [
+      "T12026",
+      "T11010",
+      "T11689"
+    ],
+    "subfields": [
+      "Artificial Intelligence"
+    ],
+    "keywords": [
+      "counterfactual reasoning",
+      "language model agents",
+      "autonomous agents",
+      "action space",
+      "text-based games",
+      "interpretability"
+    ]
+  },
+  {
+    "scholar": "nicola-paoletti",
+    "key": "https://openalex.org/W7242717675",
+    "title": "Biosignal Authentication Considered Harmful Today",
+    "date": "2024-01-01",
+    "url": "https://openalex.org/W7242717675",
+    "kind": "Publication",
+    "summary": "User authentication systems based on cardiovascular biosignals have gained prominence in recent years, as these signals are presumed difficult to forge. We challenge this assumption by showing that an observer who has access to one type of cardiac data – such as a user's pulse waveform, readily obtainable from video and commercial smartwatches – can design a spoofing attack strong enough to fool multiple authentication systems based on other cardiovascular biosignals. We present BioForge, an approach that leverages a cycle-consistent generative adversarial network to synthesize realistic physiological signals for a given user without relying on simultaneously collected supervision data. We evaluate BioForge on multiple open-access datasets and an array of verification systems – many of which can be fooled over 50% of the time in 10 or fewer attempts. Notably, we are able to fool systems that rely not just on heart rate and peak locations but also on the morphology of the waveforms. Our work conclusively demonstrates that authentication systems should not rely on the secrecy of cardiovascular biosignals. cardiovascular biosignals.",
+    "topics": [
+      "T10828",
+      "T11800",
+      "T11504"
+    ],
+    "subfields": [
+      "Computer Networks and Communications",
+      "Information Systems",
+      "Signal Processing"
+    ],
+    "keywords": [
+      "spoofing attacks",
+      "pulse waveform",
+      "generative adversarial networks",
+      "cycle-consistent GAN",
+      "smartwatch data",
+      "heart rate",
+      "waveform morphology"
+    ]
+  },
+  {
+    "scholar": "michele-caprio",
+    "key": "https://openalex.org/W7242030015",
+    "title": "Conformal Structure Optimisation under a Matched Guarantee",
+    "date": "2026-12-01",
+    "url": "https://doi.org/10.48550/arxiv.2612.00622",
+    "kind": "Publication",
+    "summary": "Conformal prediction (CP) is a widely used model-free uncertainty quantification technique that provides prediction sets with finite sample statistical coverage guarantees. While CP guarantees marginal coverage, the size and shape of its prediction sets depend on the choice of non-conformity scores and the underlying predictive model. When the underlying predictive model is complex or multimodal, incorporating the highest predictive density (HPD) regions derived from Bayesian posterior predictive distributions can give more adaptive and substantially smaller prediction sets. However, it remains unclear when and to what extent HPD regions improve CP set efficiency, and how different conformal optimisation strategies affect this improvement. Here, we provide a systematic construction and optimisation framework for Bayesian CP under multimodal predictive distribution, and study when HPD set geometry produces material efficiency gains. We also evaluate different conformal optimisation approaches under the same PAC coverage guarantee and quantify their relative efficiency across unimodal, multimodal, overlapping distributions, and under model misspecification. Across the four settings, HPD candidates reduce CP set size by up to 47%. The gain will be the most obvious when the multimodal distribution is well-separated. Our results also demonstrate that Bayesian CP-set efficiency depends jointly on HPD geometry, statistical coverage, data splitting allocation, and the characteristics of the optimisation parameters.",
+    "topics": [
+      "T12814",
+      "T10243",
+      "T10136"
+    ],
+    "subfields": [
+      "Artificial Intelligence",
+      "Statistics and Probability"
+    ],
+    "keywords": [
+      "conformal prediction",
+      "model misspecification",
+      "uncertainty quantification"
+    ]
+  },
+  {
+    "scholar": "samuel-kaski",
+    "key": "https://openalex.org/W7242030015",
+    "title": "Conformal Structure Optimisation under a Matched Guarantee",
+    "date": "2026-12-01",
+    "url": "https://doi.org/10.48550/arxiv.2612.00622",
+    "kind": "Publication",
+    "summary": "Conformal prediction (CP) is a widely used model-free uncertainty quantification technique that provides prediction sets with finite sample statistical coverage guarantees. While CP guarantees marginal coverage, the size and shape of its prediction sets depend on the choice of non-conformity scores and the underlying predictive model. When the underlying predictive model is complex or multimodal, incorporating the highest predictive density (HPD) regions derived from Bayesian posterior predictive distributions can give more adaptive and substantially smaller prediction sets. However, it remains unclear when and to what extent HPD regions improve CP set efficiency, and how different conformal optimisation strategies affect this improvement. Here, we provide a systematic construction and optimisation framework for Bayesian CP under multimodal predictive distribution, and study when HPD set geometry produces material efficiency gains. We also evaluate different conformal optimisation approaches under the same PAC coverage guarantee and quantify their relative efficiency across unimodal, multimodal, overlapping distributions, and under model misspecification. Across the four settings, HPD candidates reduce CP set size by up to 47%. The gain will be the most obvious when the multimodal distribution is well-separated. Our results also demonstrate that Bayesian CP-set efficiency depends jointly on HPD geometry, statistical coverage, data splitting allocation, and the characteristics of the optimisation parameters.",
+    "topics": [
+      "T12814",
+      "T10243",
+      "T10136"
+    ],
+    "subfields": [
+      "Artificial Intelligence",
+      "Statistics and Probability"
+    ],
+    "keywords": [
+      "conformal prediction",
+      "model misspecification",
+      "uncertainty quantification"
+    ]
+  },
+  {
+    "scholar": "adam-fisch",
+    "key": "https://openalex.org/W4396881600",
+    "title": "Bayesian Prediction-Powered Inference",
+    "date": "2024-05-09",
+    "url": "https://doi.org/10.48550/arxiv.2405.06034",
+    "kind": "Publication",
+    "summary": "Prediction-powered inference (PPI) is a method that improves statistical estimates based on limited human-labeled data. Specifically, PPI methods provide tighter confidence intervals by combining small amounts of human-labeled data with larger amounts of data labeled by a reasonably accurate, but potentially biased, automatic system. We propose a framework for PPI based on Bayesian inference that allows researchers to develop new task-appropriate PPI methods easily. Exploiting the ease with which we can design new metrics, we propose improved PPI methods for several importantcases, such as autoraters that give discrete responses (e.g., prompted LLM ``judges'') and autoraters with scores that have a non-linear relationship to human scores.",
+    "topics": [
+      "T12535",
+      "T12072",
+      "T13309"
+    ],
+    "subfields": [
+      "Artificial Intelligence",
+      "Statistics, Probability and Uncertainty"
+    ],
+    "keywords": [
+      "prediction-powered inference",
+      "Bayesian inference",
+      "confidence intervals"
+    ]
+  },
+  {
+    "scholar": "adam-fisch",
+    "key": "https://openalex.org/W4396763774",
+    "title": "Mitigating LLM Hallucinations via Conformal Abstention",
+    "date": "2024-04-04",
+    "url": "https://doi.org/10.48550/arxiv.2405.01563",
+    "kind": "Publication",
+    "summary": "We develop a principled procedure for determining when a large language model (LLM) should abstain from responding (e.g., by saying \"I don't know\") in a general domain, instead of resorting to possibly \"hallucinating\" a non-sensical or incorrect answer. Building on earlier approaches that use self-consistency as a more reliable measure of model confidence, we propose using the LLM itself to self-evaluate the similarity between each of its sampled responses for a given query. We then further leverage conformal prediction techniques to develop an abstention procedure that benefits from rigorous theoretical guarantees on the hallucination rate (error rate). Experimentally, our resulting conformal abstention method reliably bounds the hallucination rate on various closed-book, open-domain generative question answering datasets, while also maintaining a significantly less conservative abstention rate on a dataset with long responses (Temporal Sequences) compared to baselines using log-probability scores to quantify uncertainty, while achieveing comparable performance on a dataset with short answers (TriviaQA). To evaluate the experiments automatically, one needs to determine if two responses are equivalent given a question. Following standard practice, we use a thresholded similarity function to determine if two responses match, but also provide a method for calibrating the threshold based on conformal prediction, with theoretical guarantees on the accuracy of the match prediction, which might be of independent interest.",
+    "topics": [
+      "T10028",
+      "T11689",
+      "T10181"
+    ],
+    "subfields": [
+      "Artificial Intelligence"
+    ],
+    "keywords": [
+      "LLM hallucination mitigation",
+      "conformal prediction",
+      "self-consistency",
+      "uncertainty estimation",
+      "response similarity",
+      "threshold calibration",
+      "generative question answering",
+      "closed-book question answering",
+      "open-domain question answering",
+      "TriviaQA"
+    ]
+  },
+  {
+    "scholar": "adam-fisch",
+    "key": "https://openalex.org/W4415795765",
+    "title": "Stratified Prediction-Powered Inference for Effective Hybrid Evaluation of Language Models",
+    "date": "2024-01-01",
+    "url": "https://doi.org/10.52202/079017-3541",
+    "kind": "Publication",
+    "summary": "",
+    "topics": [
+      "T10028",
+      "T10181",
+      "T10286"
+    ],
+    "subfields": [
+      "Artificial Intelligence",
+      "Information Systems"
+    ],
+    "keywords": [
+      "language model evaluation",
+      "hybrid evaluation",
+      "prediction-powered inference",
+      "large language models"
     ]
   }
 ]

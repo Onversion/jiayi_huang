@@ -11,12 +11,12 @@
     "LLM Agents": {
      "papers": 44,
      "heat": 1432,
-     "share": 0.3632
+     "share": 0.3631
     },
     "Reasoning & RL Post-training": {
      "papers": 35,
      "heat": 813,
-     "share": 0.2062
+     "share": 0.2061
     },
     "Multimodal LLMs": {
      "papers": 22,
@@ -36,7 +36,7 @@
     "Diffusion & Flow Models": {
      "papers": 11,
      "heat": 251,
-     "share": 0.0637
+     "share": 0.0636
     },
     "World Models": {
      "papers": 6,
@@ -60,8 +60,8 @@
     },
     "Efficient Training & Inference": {
      "papers": 35,
-     "heat": 1191,
-     "share": 0.3021
+     "heat": 1192,
+     "share": 0.3022
     },
     "Pre-training, Scaling & Architectures": {
      "papers": 7,
@@ -80,8 +80,8 @@
     },
     "Retrieval, Memory & Search": {
      "papers": 12,
-     "heat": 284,
-     "share": 0.072
+     "heat": 285,
+     "share": 0.0723
     },
     "Speech & Audio": {
      "papers": 6,
@@ -217,17 +217,17 @@
     "LLM Agents": {
      "papers": 117,
      "heat": 2692,
-     "share": 0.3652
+     "share": 0.3651
     },
     "Reasoning & RL Post-training": {
      "papers": 123,
      "heat": 2222,
-     "share": 0.3014
+     "share": 0.3013
     },
     "Multimodal LLMs": {
      "papers": 41,
      "heat": 796,
-     "share": 0.108
+     "share": 0.1079
     },
     "Video Generation": {
      "papers": 18,
@@ -242,7 +242,7 @@
     "Diffusion & Flow Models": {
      "papers": 37,
      "heat": 815,
-     "share": 0.1106
+     "share": 0.1105
     },
     "World Models": {
      "papers": 21,
@@ -266,8 +266,8 @@
     },
     "Efficient Training & Inference": {
      "papers": 101,
-     "heat": 1844,
-     "share": 0.2501
+     "heat": 1845,
+     "share": 0.2502
     },
     "Pre-training, Scaling & Architectures": {
      "papers": 29,
@@ -427,8 +427,8 @@
     },
     "Reasoning & RL Post-training": {
      "papers": 109,
-     "heat": 2235,
-     "share": 0.3128
+     "heat": 2236,
+     "share": 0.3129
     },
     "Multimodal LLMs": {
      "papers": 47,
@@ -472,13 +472,13 @@
     },
     "Efficient Training & Inference": {
      "papers": 100,
-     "heat": 2108,
-     "share": 0.295
+     "heat": 2109,
+     "share": 0.2951
     },
     "Pre-training, Scaling & Architectures": {
      "papers": 29,
-     "heat": 454,
-     "share": 0.0635
+     "heat": 455,
+     "share": 0.0637
     },
     "Safety, Alignment & Interpretability": {
      "papers": 28,
@@ -497,8 +497,8 @@
     },
     "Speech & Audio": {
      "papers": 12,
-     "heat": 236,
-     "share": 0.033
+     "heat": 237,
+     "share": 0.0332
     },
     "Uncertainty, Calibration & Reliability": {
      "papers": 22,
@@ -938,7 +938,7 @@
     "LLM Agents": {
      "papers": 60,
      "heat": 1624,
-     "share": 0.3902
+     "share": 0.3901
     },
     "Reasoning & RL Post-training": {
      "papers": 36,
@@ -948,7 +948,7 @@
     "Multimodal LLMs": {
      "papers": 28,
      "heat": 749,
-     "share": 0.18
+     "share": 0.1799
     },
     "Video Generation": {
      "papers": 14,
@@ -963,7 +963,7 @@
     "Diffusion & Flow Models": {
      "papers": 21,
      "heat": 287,
-     "share": 0.069
+     "share": 0.0689
     },
     "World Models": {
      "papers": 9,
@@ -988,7 +988,7 @@
     "Efficient Training & Inference": {
      "papers": 30,
      "heat": 727,
-     "share": 0.1747
+     "share": 0.1746
     },
     "Pre-training, Scaling & Architectures": {
      "papers": 17,
@@ -1040,43 +1040,43 @@
    "themes": {
     "LLM Agents": {
      "papers": 70,
-     "heat": 1558,
-     "share": 0.3369
+     "heat": 1561,
+     "share": 0.3373
     },
     "Reasoning & RL Post-training": {
      "papers": 43,
      "heat": 809,
-     "share": 0.175
+     "share": 0.1748
     },
     "Multimodal LLMs": {
      "papers": 38,
-     "heat": 714,
-     "share": 0.1544
+     "heat": 715,
+     "share": 0.1545
     },
     "Video Generation": {
      "papers": 21,
-     "heat": 464,
-     "share": 0.1003
+     "heat": 465,
+     "share": 0.1005
     },
     "Image Generation & Editing": {
      "papers": 8,
-     "heat": 188,
-     "share": 0.0407
+     "heat": 189,
+     "share": 0.0408
     },
     "Diffusion & Flow Models": {
      "papers": 25,
      "heat": 771,
-     "share": 0.1667
+     "share": 0.1666
     },
     "World Models": {
      "papers": 11,
      "heat": 176,
-     "share": 0.0381
+     "share": 0.038
     },
     "Robotics & Embodied AI": {
      "papers": 38,
      "heat": 751,
-     "share": 0.1624
+     "share": 0.1623
     },
     "3D & 4D Vision": {
      "papers": 22,
@@ -1086,17 +1086,17 @@
     "Code & Software Agents": {
      "papers": 19,
      "heat": 399,
-     "share": 0.0863
+     "share": 0.0862
     },
     "Efficient Training & Inference": {
      "papers": 44,
-     "heat": 829,
+     "heat": 830,
      "share": 0.1793
     },
     "Pre-training, Scaling & Architectures": {
      "papers": 13,
      "heat": 488,
-     "share": 0.1055
+     "share": 0.1054
     },
     "Safety, Alignment & Interpretability": {
      "papers": 17,
@@ -1106,12 +1106,12 @@
     "Benchmarks & Evaluation": {
      "papers": 40,
      "heat": 734,
-     "share": 0.1587
+     "share": 0.1586
     },
     "Retrieval, Memory & Search": {
      "papers": 27,
-     "heat": 386,
-     "share": 0.0835
+     "heat": 387,
+     "share": 0.0836
     },
     "Speech & Audio": {
      "papers": 4,
@@ -1121,7 +1121,7 @@
     "Uncertainty, Calibration & Reliability": {
      "papers": 9,
      "heat": 164,
-     "share": 0.0355
+     "share": 0.0354
     },
     "Science & Medicine": {
      "papers": 5,
@@ -1143,78 +1143,78 @@
    "themes": {
     "LLM Agents": {
      "papers": 109,
-     "heat": 3042,
-     "share": 0.3932
+     "heat": 3050,
+     "share": 0.3927
     },
     "Reasoning & RL Post-training": {
      "papers": 81,
-     "heat": 1318,
-     "share": 0.1704
+     "heat": 1320,
+     "share": 0.17
     },
     "Multimodal LLMs": {
      "papers": 67,
-     "heat": 1447,
-     "share": 0.187
+     "heat": 1451,
+     "share": 0.1868
     },
     "Video Generation": {
      "papers": 35,
-     "heat": 813,
-     "share": 0.1051
+     "heat": 822,
+     "share": 0.1058
     },
     "Image Generation & Editing": {
      "papers": 13,
-     "heat": 341,
-     "share": 0.0441
+     "heat": 343,
+     "share": 0.0442
     },
     "Diffusion & Flow Models": {
      "papers": 40,
-     "heat": 721,
-     "share": 0.0932
+     "heat": 733,
+     "share": 0.0944
     },
     "World Models": {
      "papers": 24,
-     "heat": 602,
+     "heat": 604,
      "share": 0.0778
     },
     "Robotics & Embodied AI": {
      "papers": 51,
-     "heat": 1014,
+     "heat": 1018,
      "share": 0.1311
     },
     "3D & 4D Vision": {
      "papers": 51,
-     "heat": 923,
-     "share": 0.1193
+     "heat": 932,
+     "share": 0.12
     },
     "Code & Software Agents": {
      "papers": 17,
-     "heat": 314,
+     "heat": 315,
      "share": 0.0406
     },
     "Efficient Training & Inference": {
      "papers": 68,
-     "heat": 1379,
-     "share": 0.1782
+     "heat": 1392,
+     "share": 0.1792
     },
     "Pre-training, Scaling & Architectures": {
      "papers": 27,
-     "heat": 416,
+     "heat": 418,
      "share": 0.0538
     },
     "Safety, Alignment & Interpretability": {
      "papers": 31,
-     "heat": 471,
-     "share": 0.0609
+     "heat": 472,
+     "share": 0.0608
     },
     "Benchmarks & Evaluation": {
      "papers": 51,
-     "heat": 1313,
-     "share": 0.1697
+     "heat": 1315,
+     "share": 0.1693
     },
     "Retrieval, Memory & Search": {
      "papers": 50,
      "heat": 1073,
-     "share": 0.1387
+     "share": 0.1382
     },
     "Speech & Audio": {
      "papers": 8,
@@ -1223,7 +1223,7 @@
     },
     "Uncertainty, Calibration & Reliability": {
      "papers": 18,
-     "heat": 204,
+     "heat": 205,
      "share": 0.0264
     },
     "Science & Medicine": {
@@ -1241,7 +1241,7 @@
     {
      "id": "2611.41659",
      "title": "Time to Ground: Can GUI Grounding Match Human Efficiency?",
-     "upvotes": 281,
+     "upvotes": 282,
      "authors": [
       "Chenhao Dang",
       "Jiahe Song",
@@ -1279,7 +1279,7 @@
     {
      "id": "2612.02442",
      "title": "Freehand: The Bitter Lesson Comes to Agent Harnesses",
-     "upvotes": 190,
+     "upvotes": 192,
      "authors": [
       "Zezi Zeng",
       "Yuke Zhao",
