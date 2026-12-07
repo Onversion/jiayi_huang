@@ -2,7 +2,7 @@ name: Update and publish radar
 on:
   workflow_dispatch:
   schedule:
-    - cron: '17 6 * * 1'   # every Monday 06:17 UTC: OpenAlex/RSS + globe
+    - cron: '17 6 * * 1'   # every Monday 06:17 UTC: AI trends + OpenAlex/RSS + globe
     - cron: '41 3 * * *'   # daily: refresh the globe's fallback visitors.json
   push:
     branches: [main]
@@ -22,8 +22,13 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install -r requirements.txt
-      # Fetch OpenAlex/RSS only on the Monday schedule or a manual run;
-      # pushes and the hourly schedule rebuild from the existing data.
+      # Fetch AI trends and OpenAlex/RSS only on the Monday schedule or a manual
+      # run; pushes and the daily schedule rebuild from the existing data.
+      # AI trends come from Hugging Face Daily Papers (no key needed);
+      # a failure keeps last week's data/trends.json and does not stop the update.
+      - if: github.event_name == 'workflow_dispatch' || github.event.schedule == '17 6 * * 1'
+        run: python trends.py
+        continue-on-error: true
       - if: github.event_name == 'workflow_dispatch' || github.event.schedule == '17 6 * * 1'
         run: python update.py
         env:
@@ -32,7 +37,7 @@ jobs:
         run: |
           git config user.name 'radar-bot'
           git config user.email 'radar-bot@users.noreply.github.com'
-          git add data/updates.json
+          git add data/updates.json data/trends.json
           if ! git diff --cached --quiet; then git commit -m 'Update research data'; git push; fi
       # Visitor globe points (countries only, no counts); never fails the build.
       - run: python visitors.py

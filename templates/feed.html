@@ -19,6 +19,37 @@
   </ol>
 </section>
 {% endif %}
+{% if trends %}{% set w = trends.week %}
+<section class="books trends" aria-label="AI research trends">
+  <heading>AI Research Trends <span class="trends__week">· week of {{w.start}} – {{w.end}}</span></heading>
+  <p class="books__intro">Generated every Monday from the {{w.papers}} AI papers the community shared and upvoted on <a href="https://huggingface.co/papers">Hugging Face Daily Papers</a> last week. <em>Attention</em> = share of the week's upvotes going to papers on the theme; the line shows the last {{trends.n_weeks}} weeks.</p>
+  <div class="trends__grid">
+    <ol class="trends__themes">
+    {% for t in trends.themes %}
+      <li class="trend">
+        <span class="trend__name">{{t.name}}</span>
+        <span class="trend__bar"><span style="width:{{t.bar}}%"></span></span>
+        <span class="trend__share">{{t.share}}%</span>
+        <span class="trend__delta {{'up' if t.delta and t.delta>0 else 'down' if t.delta and t.delta<0 else ''}}">{% if t.delta is none %}&nbsp;{% elif t.delta>0 %}▲ {{t.delta}}{% elif t.delta<0 %}▼ {{-t.delta}}{% else %}–{% endif %}</span>
+        <svg class="trend__spark" viewBox="0 0 60 20" aria-hidden="true"><polyline points="{{t.spark}}"/></svg>
+        <span class="trend__papers muted">{{t.papers}} papers</span>
+      </li>
+    {% endfor %}
+    </ol>
+    {% if w.top_papers %}
+    <div class="trends__papers">
+      <strong>Most upvoted papers</strong>
+      <ol>
+      {% for p in w.top_papers %}
+        <li><a href="https://huggingface.co/papers/{{p.id}}">{{p.title}}</a> <span class="muted">· ▲{{p.upvotes}} · {{p.authors[:2]|join(', ')}}{% if p.n_authors>2 %} et al.{% endif %} · <a href="https://arxiv.org/abs/{{p.id}}">arXiv</a>{% if p.github %} · <a href="{{p.github}}">code</a>{% endif %}</span></li>
+      {% endfor %}
+      </ol>
+    </div>
+    {% endif %}
+  </div>
+  <p class="trends__note muted">▲/▼ = change in attention vs. the previous week, in percentage points. A paper can count towards several themes.</p>
+</section>
+{% endif %}
 <div class="section">
   <heading>Research</heading>
   <p class="intro">{% if topic_label %}Recent publications on <span class="tag topic-tag">{{topic_label}}</span> from the scholars I follow, updated daily from OpenAlex.{% else %}Publications and news from the scholars I follow.{% endif %}</p>

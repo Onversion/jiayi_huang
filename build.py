@@ -50,7 +50,26 @@ for u in sorted(picked,key=lambda u:u.get('date',''),reverse=True):
 # A followed co-author of a picked paper is listed on it too (even if it was not their own pick).
 for u in updates:
     if u['key'] in seen and u['scholar'] not in seen[u['key']]['scholars']: seen[u['key']]['scholars'].append(u['scholar'])
-render('feed/index.html','feed.html',base='../',page='feed',updates=feed,books=books,topic_label=topic_filter.get('label') if topic_filter.get('enabled') else '')
+# Weekly AI research trends (trends.py -> data/trends.json, config/ai_trends.yml).
+def load_trends():
+    tc_file=ROOT/'config/ai_trends.yml'; td_file=ROOT/'data/trends.json'
+    tc=(yaml.safe_load(tc_file.read_text(encoding='utf-8')) or {}) if tc_file.exists() else {}
+    if not tc.get('enabled') or not td_file.exists(): return None
+    weeks=json.loads(td_file.read_text(encoding='utf-8')).get('weeks') or []
+    if not weeks: return None
+    last,prev=weeks[-1],(weeks[-2] if len(weeks)>1 else None)
+    rows=sorted(last['themes'].items(),key=lambda kv:-kv[1]['share'])[:int(tc.get('top_themes') or 10)]
+    top=rows[0][1]['share'] or 1
+    out=[]
+    for name,v in rows:
+        hist=[w['themes'].get(name,{}).get('share',0) for w in weeks]
+        hi=max(hist) or 1; n=len(hist)
+        pts=' '.join(f"{(i*60/(n-1)) if n>1 else 30:.1f},{18-16*h/hi:.1f}" for i,h in enumerate(hist))
+        delta=round(100*(v['share']-prev['themes'].get(name,{}).get('share',0)),1) if prev else None
+        out.append(dict(name=name,papers=v['papers'],share=round(100*v['share']),bar=round(100*v['share']/top),delta=delta,spark=pts))
+    return dict(week=last,themes=out,n_weeks=len(weeks))
+trends=load_trends()
+render('feed/index.html','feed.html',base='../',page='feed',updates=feed,books=books,trends=trends,topic_label=topic_filter.get('label') if topic_filter.get('enabled') else '')
 for s in scholars:
     render(f"scholars/{s['id']}/index.html",'detail.html',base='../../',page='scholars',s=s,updates=[u for u in updates if u['scholar']==s['id']])
 (OUT/'.nojekyll').touch()
